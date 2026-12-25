@@ -90,7 +90,7 @@ macOS 或 Linux 用 `python3 -m venv .venv` 和 `source .venv/bin/activate`，�
 
 ## Token 用量
 
-直接看示例、自己运行随包脚本或在本地渲染，都不消耗模型 token。下表是用 Codex 制作示例时的两次实测用量（约数）。
+下表是用 Codex 制作示例时的两次实测用量（约数）。
 
 | 任务 | 未缓存输入 | 缓存输入 | 输出 |
 | --- | ---: | ---: | ---: |

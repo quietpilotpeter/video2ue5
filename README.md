@@ -86,7 +86,7 @@ For a local change, preserve the camera and other assets. For an [existing UE pr
 
 ## Token usage
 
-You can view the examples, run the included scripts and render locally without using model tokens. These are rounded counts from two Codex runs that helped create the examples.
+These are rounded token counts from two Codex runs that helped create the examples.
 
 | Task | Uncached input | Cached input | Output |
 | --- | ---: | ---: | ---: |
