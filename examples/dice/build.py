@@ -10,6 +10,8 @@ import bpy
 from mathutils import Vector
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+from caustics import export_mesh
 from shell import shell
 import optics
 
@@ -213,28 +215,6 @@ def build(scene, layout):
     return other
 
 
-def export_mesh(layout, path):
-    import numpy as np
-
-    edge = layout["edge_mm_assumed"] * 0.001
-    data = {"sun": np.array(KEY_DIRECTION, dtype=np.float32)}
-    for item in layout["parts"]:
-        ob = bpy.data.objects[item["name"]]
-        me = ob.data
-        me.calc_loop_triangles()
-        mat = ob.matrix_world
-        data[ob.name + "_v"] = np.array([tuple(mat @ v.co / edge) for v in me.vertices], np.float32)
-        normalmat = mat.to_3x3().inverted().transposed()
-        data[ob.name + "_n"] = np.array(
-            [tuple((normalmat @ v.normal).normalized()) for v in me.vertices], np.float32
-        )
-        data[ob.name + "_t"] = np.array([tuple(t.vertices) for t in me.loop_triangles], np.int32)
-        data[ob.name + "_p"] = np.array([t.material_index for t in me.loop_triangles], np.int32)
-
-    with path.open("xb") as stream:
-        np.savez(stream, **data)
-
-
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--layout", type=Path, required=True)
@@ -259,7 +239,10 @@ def main():
     sc = bpy.context.scene
     build(sc, layout)
     if args.export_mesh:
-        export_mesh(layout, folder)
+        objects = [bpy.data.objects[item["name"]] for item in layout["parts"]]
+        export_mesh(
+            folder, objects, KEY_DIRECTION, unit=layout["edge_mm_assumed"] * 0.001, opaque_slots=(1,)
+        )
         return
     folder.mkdir(parents=True, exist_ok=False)
     optics.paper()

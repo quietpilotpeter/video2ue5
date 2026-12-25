@@ -1,12 +1,17 @@
 """Fit two layers of dice to hand-marked pip centres and visible silhouette limits."""
 
-from itertools import combinations
 import argparse
 import json
+import sys
+from itertools import combinations
 from pathlib import Path
 
 import numpy as np
 from scipy.optimize import least_squares
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+from still_fit import outline_errors
+from still_fit import project as project_camera
 
 # Measured on a 3887 by 2592 preview of the full reference. x increases right, y down.
 FRAME = (3887, 2592)
@@ -100,8 +105,7 @@ def fit():
     return solution.x
 
 
-# The upper three sides are difficult to see in full. Only the marked
-# limits (left, top, right, bottom on a 1350 px preview) enter the fit.
+# Only marked extrema (left, top, right, bottom on a 1350 px preview) enter the fit.
 BOUNDS = np.array(
     [
         [270, 317, 624, 653],
@@ -136,9 +140,8 @@ def project_many(p, indices, xyz):
     y = y + a * np.sin(yaw) + b * np.cos(yaw)
     z = (indices >= 4).astype(float) + 0.5 * heights + c * heights - target
     h = distance + y * np.cos(elevation) - z * np.sin(elevation)
-    xy = (p[22] / h)[None, :] * np.array([x, -(y * np.sin(elevation) + z * np.cos(elevation))])
-    co, si = np.cos(p[23]), np.sin(p[23])
-    return np.array(FRAME)[None, :] * 0.5 + (np.array([[co, -si], [si, co]]) @ xy).T
+    camera_space = np.column_stack([x, y * np.sin(elevation) + z * np.cos(elevation), h])
+    return project_camera(camera_space, FRAME, p[22], p[23])
 
 
 def clearances(p):
@@ -186,7 +189,7 @@ def solve():
 
     def residual(p):
         pts = project_many(p, corner_ids, corner_points).reshape(6, len(corners), 2)
-        bounds = np.hstack([pts.min(axis=1), pts.max(axis=1)]) * 1350 / FRAME[0]
+        visible = outline_errors(pts * 1350 / FRAME[0], BOUNDS)
         return np.r_[
             point_errors(p).ravel(),
             (p[22] - 14800) / 370,
@@ -196,7 +199,7 @@ def solve():
             p[24:27] / 0.003,
             p[27:33] / 0.00185,
             p[33:] / 0.00135,
-            2.55 * (bounds - BOUNDS)[np.isfinite(BOUNDS)],
+            2.55 * visible,
             np.minimum(0, clearances(p) - 0.002) * 2500,
         ]
 

@@ -112,6 +112,7 @@ scripts/blender_scene.py
 scripts/blockout_readback.py
 scripts/build_scene.py
 scripts/camera_shutter.py
+scripts/caustics.py
 scripts/check_alignment.py
 scripts/check_contacts.py
 scripts/check_views.py
@@ -152,6 +153,7 @@ scripts/screen_layout.py
 scripts/shape_stats.py
 scripts/solve_camera.py
 scripts/sparse_scene.py
+scripts/still_fit.py
 scripts/structure.py
 scripts/structure_evidence.py
 scripts/structure_model.py
@@ -179,6 +181,7 @@ tests/test_optics.py
 tests/test_pipeline.py
 tests/test_public.py
 tests/test_screens.py
+tests/test_still.py
 tests/test_structure.py
 tools/doctor.py
 tools/public-files.txt

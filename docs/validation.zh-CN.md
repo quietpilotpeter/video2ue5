@@ -22,16 +22,18 @@
 ## 复现
 
 ```sh
-python -m pip install -r requirements-solve.txt
+python -m pip install -r requirements-solve.txt -r requirements-bake.txt
 python tools/doctor.py --solve
 python -m unittest discover -s tests -v
 python examples/dice/run.py --out runs/photo --lang zh-CN
 python scripts/footage.py check examples/corridor/Corridor-4K.mp4 --fps 30 --size 2160 3840 --frames 488
 ```
 
+[静物测试](../tests/test_still.py)使用部分遮挡的椭圆轮廓和透明球，检查留出点、透射颜色、尺度换算和光向变化。未安装 `requirements-bake.txt` 时跳过透明球测试。
+
 设置环境变量 `BLENDER` 后可额外验证后台 Blender 的支撑、穿插、间隔、相机覆盖和原文件保护。测试还覆盖取帧、亮度、清理清单变化、双语参数、章节和输出防覆盖。线上 CI 状态须单独核实。
 
-[近景示例](../examples/dice/README.zh-CN.md)使用 3887 × 2592 标注坐标。46 个标注点的拟合平均误差约 6.12 像素，两个留出点分别为 16.41 和 9.32 像素。照片只有一个方向，尺度和背面仍有推断。历史[网格导入](mesh-workflow.zh-CN.md)测试在同一编辑器版本核验了 3 个组件组、5 个材质实例和 48 个焦距关键帧。运行时碰撞、导航和性能另测。
+[近景示例](../examples/dice/README.zh-CN.md)使用 3887 × 2592 标注坐标。46 个标注点的拟合平均误差约 4.34 像素，两个留出点分别为 12.83 和 10.06 像素。照片只有一个方向，尺度和背面仍有推断。历史[网格导入](mesh-workflow.zh-CN.md)测试在同一编辑器版本核验了 3 个组件组、5 个材质实例和 48 个焦距关键帧。运行时碰撞、导航和性能另测。
 
 ## 资源
 

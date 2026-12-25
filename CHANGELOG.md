@@ -1,9 +1,13 @@
 # Changes · 更新记录
 
-## Unreleased · 未发布
+## v1.0.1 · Still life · 静物还原
 
-- Preview the beach, Munich basement and auditorium walks in both READMEs. The beach and basement films are separate downloads. The v1.0.0 ZIP is unchanged.
-- 中英文首页新增海滩、慕尼黑地下通道和礼堂走廊的动态对比预览。海滩与地下通道影片单独下载，v1.0.0 安装包保持不变。
+- Fit visible landmarks and silhouette limits together. Leave cropped or hidden edges out and check separate points before adjusting material detail.
+- 用特征点和可见轮廓共同约束静物摆位，忽略遮挡或裁切的边缘，先检查留出点再调材质。
+- Optionally bake focused light from transparent solids onto a flat surface. Regular photo and video work needs no additional packages.
+- 静态透明物件可以按需烘焙平面上的焦散。常规照片和视频流程无需增加依赖。
+- Rebuilt the [dice example](examples/dice/README.md) with full-resolution comparison and a low-angle check. Both homepages preview the beach, basement and corridor films. All four 4K downloads are available separately.
+- 更新[骰子示例](examples/dice/README.zh-CN.md)，支持原尺寸对照和低机位检查。中英文首页可预览海滩、地下通道和礼堂走廊，四个 4K 文件均可单独下载。
 
 ## v1.0.0 · First public release · 首个公开版本
 

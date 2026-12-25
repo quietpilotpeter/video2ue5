@@ -12,6 +12,12 @@ Use this workflow when one object carries the shot, the viewer can approach a su
 4. Compare repeated parts with like parts. Manufactured spacings may be regular. Vary organic shapes through plausible compression, taper, broken edges and orientation. Inspect what touches both sides of a seam, the load path and any intentional clearance. Keep an actual overlap distinct from a small sampled gap.
 5. Check [optical effects individually](micro-materials.md) before replicating the patch. Compare a clean diagnostic render with the intended aperture. Match near, in-focus and far details. Restore the final lens, display transform, lighting and frame rate before judging a deliverable.
 
+## Fit a still life
+
+Start with the camera and rigid poses. A rim can constrain width even when the base is hidden. Use stable marks such as screw centres to constrain rotation. Leave a separate detail out of the fit. Only adjust roll, dimensions or pattern spacing if the residuals show a consistent bias. Keep the adjustment if the reserved detail improves and the objects still fit together.
+
+For a numerical fit, [still_fit.py](../scripts/still_fit.py) provides two functions. `project(xyz, (width, height), focal_px, roll)` takes camera coordinates (right, up, positive depth), a centred lens and clockwise roll in radians. Combine projected landmark offsets with `outline_errors(xy, [left, top, right, bottom])` on the projected silhouette. Use the same pixel scale and pass `None` for hidden or cropped limits. Report errors on fitted and reserved points separately. See the [worked fit](../examples/dice/solve.py).
+
 ## A useful first pass
 
 Open [the local dice comparison](../examples/dice/review.html) after extracting the repository. Inspect the small gap under the violet die, the transition from pigment to resin and the rear markings seen through yellow. Follow the coloured light onto the paper. View [the low angle](../examples/dice/side.png) to inspect overlap and support. It has no photographic counterpart. These examples demonstrate the checks. Keep their images and measurements out of independent reviews of other scenes.

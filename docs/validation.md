@@ -19,18 +19,20 @@ The [six-view analytic exercise](structure.md) reproduces opening, occlusion, co
 | Offline review | Chrome tested English and Chinese defaults, switching, stepping, playback, chapter navigation, divider and endpoints. The detail and lighting pages were checked separately. | Keep the folder intact. Local hosting requires byte ranges for seeking. |
 | Luma | The mean absolute difference between the two frame averages was 0.66 levels on a 0–255 scale. | This ignores differences within each frame. Check highlights, reflections and contacts in motion. |
 
-## Close-up checks in v0.5.0
+## Close-up checks
 
-On a local Windows machine the annotated [dice](../examples/dice/README.md) solve produced a 6.12 px mean fit residual on 46 marks and 16.41 px and 9.32 px on two reserved marks. All coordinates refer to the 3887 × 2592 annotation frame. These are point checks on one photograph. The reconstruction uses a known shape family and a chosen scale. The two render views come from Blender Cycles.
+On a local Windows machine the annotated [dice](../examples/dice/README.md) solve produced a 4.34 px mean fit residual on 46 marks and 12.83 px and 10.06 px on two reserved marks. All coordinates refer to the 3887 × 2592 annotation frame. These are point checks on one photograph. The reconstruction uses a known shape family and a chosen scale. The two render views come from Blender Cycles.
 
 A background Blender fixture includes a supported stack, a 0.20 mm gap, a penetrating part and a pair of rotated pieces. The test checks link paths, a failed support check, negative clearance, spacing, camera coverage and unchanged input bytes. Set `BLENDER` to an installed executable to run it with the suite. Without this variable the fixture is skipped. The remaining close-up tests run under ordinary Python. See [rebuild](../examples/dice/README.md#rebuild) for a full render.
+
+The [still-life tests](../tests/test_still.py) use a partly hidden rim and a glass sphere to check a reserved mark, tint, unit conversion and changes in light direction. Without `requirements-bake.txt` the sphere test is skipped.
 
 ## Reproduce
 
 From an activated environment at repository root run the following.
 
 ```sh
-python -m pip install -r requirements-solve.txt
+python -m pip install -r requirements-solve.txt -r requirements-bake.txt
 python tools/doctor.py --solve
 python -m unittest discover -s tests -v
 python examples/dice/run.py --out runs/photo --lang en

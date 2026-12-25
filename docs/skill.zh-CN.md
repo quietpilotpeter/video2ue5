@@ -13,7 +13,7 @@
 | 只评估或审片 | 看已有素材和证据，直接报告。无需启动编辑器、修改或重建。盲评按[独立盲审](../references/first-pass.md#独立盲审)执行。 |
 | 只做对比 | 复用已对齐的干净片，核对画幅、内容和时间。按[对比流程](workflow.zh-CN.md#对比)生成指定结果。静帧用 `compare_details.py`。 |
 | 局部修改 | 保留正确的机位、时间轴和未受影响的资产。用同机位复查修改处、相邻物和相关倒影、投影。按[影响范围](../references/acceptance.md#复查范围)扩大复验。 |
-| 单图或特写 | 按[近景流程](../references/close-up.md)核对尺度、轮廓、支撑和[表面细节](../references/micro-materials.md)，注明推测的纵深。 |
+| 单图、静物或特写 | [用特征点和可见轮廓对齐](../references/close-up.md)。核对尺度、支撑和留出的细节，再看[材质与光照](../references/micro-materials.md)。注明推测的纵深。 |
 | 解算或白模 | 按[实拍流程](workflow.zh-CN.md)统一帧号，查切点、变焦、重复帧与视差。白模按[结构流程](structure.zh-CN.md)检查，重开核对实体。 |
 | 完整场景或成片 | 沿下方主流程推进。有可用工程时从缺少的阶段开始。 |
 

@@ -55,6 +55,7 @@ class ReleaseTests(unittest.TestCase):
                 self.assertIn(f"/releases/download/v{version}/Corridor-4K.mp4)", doc)
 
     def test_showcase_links_and_media(self):
+        version = (ROOT/"VERSION").read_text(encoding="utf8").strip()
         films = {"beach": ["Beach-4K.mp4"],
                  "cellar": ["Cellar-4K.mp4", "Cellar-Side-by-side-4K.mp4"],
                  "corridor": ["Corridor-4K.mp4"]}
@@ -68,7 +69,7 @@ class ReleaseTests(unittest.TestCase):
                 self.assertIn(f"(examples/{scene}/preview.webp)", home)
                 self.assertIn(f"(examples/{scene}/{readme})", home)
                 for film in names:
-                    url = f"https://github.com/quietpilotpeter/video-to-ue5-open/releases/download/v1.0.0/{film}"
+                    url = f"https://github.com/quietpilotpeter/video-to-ue5-open/releases/download/v{version}/{film}"
                     self.assertIn(f"({url})", home)
                     self.assertIn(f"({url})", notes)
 

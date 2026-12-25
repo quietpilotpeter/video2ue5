@@ -17,7 +17,7 @@
   </tbody>
 </table>
 
-Click either image for the full 5413 × 3609 view. For synchronized zoom, [download the current repository](https://github.com/quietpilotpeter/video-to-ue5-open/archive/refs/heads/main.zip), extract it and open `examples/dice/review.html`. Select **Pips** to inspect the paint or **Shadows** to follow the coloured light across the paper. The [low angle](side.png) shows how the dice meet. Only the main view has a reference photo.
+Click either image for the full 5413 × 3609 view. For synchronized zoom, [download the skill ZIP](https://github.com/quietpilotpeter/video-to-ue5-open/releases/download/v1.0.1/video-to-ue5-open-v1.0.1.zip), extract it and open `examples/dice/review.html`. Select **Pips** to inspect the paint or **Shadows** to follow the coloured light across the paper. The [low angle](side.png) shows how the dice meet. Only the main view has a reference photo.
 
 ## Rebuild
 
@@ -38,10 +38,10 @@ The rebuild saves an editable `scene/dice.blend`, reopens it, renders both camer
 
 ## What to inspect
 
-- **Camera and shape.** [The fit](solve.py) uses 46 hand-marked pip centres on a 3887 × 2592 preview plus visible silhouette limits. It estimates camera roll, die positions and small variations in size and pip placement. The nominal edge is 16 mm. A single image leaves absolute scale and hidden depth uncertain.
+- **Camera and shape.** [The fit](solve.py) applies the [projection and outline functions](../../scripts/still_fit.py) to 46 hand-marked pip centres on a 3887 × 2592 preview plus visible silhouette limits. It estimates camera roll, die positions and small variations in size and pip placement. The nominal edge is 16 mm. A single image leaves absolute scale and hidden depth uncertain.
 - **Checks.** In the annotation frame, the fitted centres have a mean error of 4.34 px. The unused violet and yellow top marks differ by 12.83 and 10.06 px. Both are from the same photograph. See `layout.json` for the estimates.
 - **Contact.** [The mesh builder](shell.py) joins the rounded body to the painted recesses. Opposite faces are assumed to add up to seven. [The scene script](build.py) places four dice on the paper and two above them. Check `shape.json` for six connected shells and `contacts.json` for four direct and two linked supports at 0.012 mm tolerance. These contacts alone cannot establish stability.
-- **Coloured light.** [The light bake](photons.py) traces 28.16 million rays through the meshes. [The materials](optics.py) use the packed light map on the paper, with approximate resin scattering and reverse paint colours. The photo is used for measurement and comparison only. If you move the dice or key light in Blender, set **Emission Strength** on the **Paper** material to zero until you recompute the map. Moving the camera alone is fine.
+- **Coloured light.** [The light bake](photons.py) uses the [shared caustics module](../../scripts/caustics.py) to trace 28.16 million rays through the meshes. [The materials](optics.py) use the packed light map on the paper, with approximate resin scattering and reverse paint colours. The photo is used for measurement and comparison only. If you move the dice or key light in Blender, set **Emission Strength** on the **Paper** material to zero until you recompute the map. Moving the camera alone is fine.
 
 This example uses a known object shape and hand-tuned materials. For another photograph, update the observations, geometry and materials. [Transfer to UE5](../../docs/mesh-workflow.md) requires separate checks for glass and lighting.
 

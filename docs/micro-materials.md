@@ -17,6 +17,16 @@ Keep the geometry, camera, key light, white balance, exposure, samples and displ
 
 A soft pad compresses, a folded edge bunches and a wet cup can leave a ring. Use the actual slope, force and material as evidence. A polished tabletop should retain its grain through a thin mark. Add liquid geometry only when the rim or accumulated thickness affects the silhouette. Keep any inferred effect reversible. When something moves, separate the trace left behind from the new contact area and check from a second angle. Preserve dry, clean surfaces unless the reference supports a change.
 
+## When clear objects focus light
+
+Separate the contact shadow, colour transmitted through the body and bright patches on the receiver. Check thickness and the back of any print first. Anchor visible wear to the part at its actual scale. Prefer the renderer's own lighting. Only bake a missing, visible caustic for a static setup. Disable the equivalent contribution to avoid counting it twice.
+
+[caustics.py](../scripts/caustics.py) approximates one directional light through separate, closed solids with a shared refractive index onto a flat surface at Z = 0. Skip it for nested liquids or moving lights and objects.
+
+1. In Blender call `export_mesh(path, objects, sun)` with evaluated meshes above the surface and a vector **toward** the light. Use a fresh `.npz` path.
+2. In Python with `requirements-bake.txt` installed, call `bake(path, transmission, span=width)`. Map each object name to its linear RGB transmission per distance unit. Use the same unit for width. The default is one Blender unit.
+3. Map the linear RGB result to the centred XY square, first row at negative Y. Keep it separate from base colour. [Example binding](../examples/dice/optics.py). Recompute after geometry, optics or lighting changes. Moving only the camera is safe.
+
 ## Return to the shot
 
 Check the intended subject, its neighbour and a previously correct feature at the original camera. Report what changed and what remains estimated. One still cannot uniquely determine a light rig, scattering depth, coating thickness or refractive index. Keep any artistic approximations visible in the material graph and document them.

@@ -1,6 +1,6 @@
 # From coloured panels to glass doors · 4K corridor comparison
 
-[Watch the 4K footage and UE5 comparison](Corridor-4K.mp4) · [Download MP4](https://github.com/quietpilotpeter/video-to-ue5-open/releases/download/v1.0.0/Corridor-4K.mp4) · [简体中文](README.zh-CN.md) · [Back to the project](../../README.md)
+[Watch the 4K footage and UE5 comparison](Corridor-4K.mp4) · [Download MP4](https://github.com/quietpilotpeter/video-to-ue5-open/releases/download/v1.0.1/Corridor-4K.mp4) · [简体中文](README.zh-CN.md) · [Back to the project](../../README.md)
 
 [![Entrance and exit. Each pair shows footage on the left and UE5 on the right.](comparison.jpg)](Corridor-4K.mp4)
 

@@ -18,7 +18,7 @@ Pick one starting point. Read other guides only when the shot or the requested o
 | Feasibility or review only | Inspect existing material. Report findings without editing, launching editors or rebuilding. For blind review use the [review protocol](docs/first-pass.md#independent-review). |
 | Compare existing results | Reuse aligned plates. Check content sync, aspect and timing with the [comparison guide](docs/workflow.md#compare). For stills use `compare_details.py`. |
 | Local correction | Keep good cameras, timing and unaffected assets. Compare matched views, neighbours and affected reflections or shadows. Broaden checks only where the change propagates. |
-| Photo or close-up | [Fit the object](docs/close-up.md) and check silhouettes, scale, supports and [surface details](docs/micro-materials.md). Identify inferred depth. |
+| Photo, still life or close-up | [Fit visible landmarks and outlines](docs/close-up.md). Check scale, support and a reserved detail before [materials and lighting](docs/micro-materials.md). Flag inferred depth. |
 | Camera or blockout | [Map source frames and solve](docs/workflow.md). Check cuts, zoom, repeats and parallax. For a blockout use [structure checks](docs/structure.md) and inspect the reopened geometry. |
 | Finished scene | Follow the scene path below. For an existing model start at the missing stage. |
 
