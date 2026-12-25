@@ -1,4 +1,4 @@
-# Video to UE5 Open
+# Video to UE5
 
 **English** · [简体中文](README.zh-CN.md) · [v1.0.0](CHANGELOG.md) · [Use as a skill](#use-as-a-skill)
 
