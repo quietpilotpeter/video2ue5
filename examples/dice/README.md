@@ -17,7 +17,7 @@
   </tbody>
 </table>
 
-Click either image for the full 5413 × 3609 view. For synchronized zoom, [download the skill ZIP](https://github.com/quietpilotpeter/video-to-ue5/releases/download/v1.0.1/video-to-ue5-open-v1.0.1.zip), extract it and open `examples/dice/review.html`. Select **Pips** to inspect the paint or **Shadows** to follow the coloured light across the paper. The [low angle](side.png) shows how the dice meet. Only the main view has a reference photo.
+Click either image for the full 5413 × 3609 view. For synchronized zoom, [download the skill ZIP](https://github.com/quietpilotpeter/video2ue5/releases/download/v1.0.1/video-to-ue5-open-v1.0.1.zip), extract it and open `examples/dice/review.html`. Select **Pips** to inspect the paint or **Shadows** to follow the coloured light across the paper. The [low angle](side.png) shows how the dice meet. Only the main view has a reference photo.
 
 ## Rebuild
 

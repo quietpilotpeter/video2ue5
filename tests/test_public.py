@@ -46,6 +46,8 @@ class ReleaseTests(unittest.TestCase):
         movie = "examples/corridor/Corridor-4K.mp4"
         for name in ("README.md", "README.zh-CN.md"):
             doc = (ROOT/name).read_text(encoding="utf8")
+            self.assertEqual(doc.splitlines()[0], "# Video2UE5")
+            self.assertIn("git clone https://github.com/quietpilotpeter/video2ue5.git video-to-ue5-open", doc)
             self.assertIn(f"({movie})", doc)
             self.assertIn("(examples/dice/review.html)", doc)
             self.assertNotIn("/blockout/review.html", doc)
@@ -69,7 +71,7 @@ class ReleaseTests(unittest.TestCase):
                 self.assertIn(f"(examples/{scene}/preview.webp)", home)
                 self.assertIn(f"(examples/{scene}/{readme})", home)
                 for film in names:
-                    url = f"https://github.com/quietpilotpeter/video-to-ue5/releases/download/v{version}/{film}"
+                    url = f"https://github.com/quietpilotpeter/video2ue5/releases/download/v{version}/{film}"
                     self.assertIn(f"({url})", home)
                     self.assertIn(f"({url})", notes)
 

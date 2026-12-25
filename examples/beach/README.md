@@ -1,8 +1,8 @@
 # Beach walk
 
-[Download the 4K comparison](https://github.com/quietpilotpeter/video-to-ue5/releases/download/v1.0.1/Beach-4K.mp4) · [简体中文](README.zh-CN.md) · [All films](../../README.md#footage-vs-ue5)
+[Download the 4K comparison](https://github.com/quietpilotpeter/video2ue5/releases/download/v1.0.1/Beach-4K.mp4) · [简体中文](README.zh-CN.md) · [All films](../../README.md#footage-vs-ue5)
 
-[![The tower and shoreline in the original footage and UE5](comparison.jpg)](https://github.com/quietpilotpeter/video-to-ue5/releases/download/v1.0.1/Beach-4K.mp4)
+[![The tower and shoreline in the original footage and UE5](comparison.jpg)](https://github.com/quietpilotpeter/video2ue5/releases/download/v1.0.1/Beach-4K.mp4)
 
 **52.7 seconds · 3840 × 2160 · 30 fps · 1,581 frames · silent**
 
