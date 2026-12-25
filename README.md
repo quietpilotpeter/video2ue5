@@ -1,6 +1,6 @@
 # Video2UE5
 
-**English** · [简体中文](README.zh-CN.md) · [v1.0.1](CHANGELOG.md) · **[Download the skill](https://github.com/quietpilotpeter/video2ue5/releases/download/v1.0.1/video-to-ue5-open-v1.0.1.zip)** · [Use as a skill](#use-as-a-skill)
+**English** · [简体中文](README.zh-CN.md) · [v1.0.2](CHANGELOG.md) · **[Download the skill](https://github.com/quietpilotpeter/video2ue5/releases/download/v1.0.2/video2ue5-v1.0.2.zip)** · [Use as a skill](#use-as-a-skill)
 
 Rebuild editable Blender and UE5 scenes from photos or video. The tools solve camera movement and check geometry against held-out views. An artist or agent builds the models and lights the scene.
 
@@ -8,15 +8,15 @@ Rebuild editable Blender and UE5 scenes from photos or video. The tools solve ca
 
 Each pair shows the original on the left and the matching UE5 render on the right. Download a full film to see both views through a moving divider.
 
-**Beach walk** · 52.7 s · [4K MP4](https://github.com/quietpilotpeter/video2ue5/releases/download/v1.0.1/Beach-4K.mp4) · [How the shoreline and lighting were built](examples/beach/README.md)
+**Beach walk** · 52.7 s · [4K MP4](https://github.com/quietpilotpeter/video2ue5/releases/download/v1.0.2/Beach-4K.mp4) · [How the shoreline and lighting were built](examples/beach/README.md)
 
 [![A lifeguard tower and breaking waves, with footage and UE5 side by side](examples/beach/preview.webp)](examples/beach/README.md)
 
-**Munich basement passage** · 17 s · [4K MP4](https://github.com/quietpilotpeter/video2ue5/releases/download/v1.0.1/Cellar-4K.mp4) · [Side by side](https://github.com/quietpilotpeter/video2ue5/releases/download/v1.0.1/Cellar-Side-by-side-4K.mp4) · [How the stair corner was corrected](examples/cellar/README.md)
+**Munich basement passage** · 17 s · [4K MP4](https://github.com/quietpilotpeter/video2ue5/releases/download/v1.0.2/Cellar-4K.mp4) · [Side by side](https://github.com/quietpilotpeter/video2ue5/releases/download/v1.0.2/Cellar-Side-by-side-4K.mp4) · [How the stair corner was corrected](examples/cellar/README.md)
 
 [![Overhead pipes and a turn past the stairs. The two pairs compare footage with UE5.](examples/cellar/preview.webp)](examples/cellar/README.md)
 
-**Auditorium corridor** · 16.27 s · [4K MP4](https://github.com/quietpilotpeter/video2ue5/releases/download/v1.0.1/Corridor-4K.mp4) · [How the camera and TV were matched](examples/corridor/README.md)
+**Auditorium corridor** · 16.27 s · [4K MP4](https://github.com/quietpilotpeter/video2ue5/releases/download/v1.0.2/Corridor-4K.mp4) · [How the camera and TV were matched](examples/corridor/README.md)
 
 [![The entrance and exit of the corridor. Each pair shows footage and UE5.](examples/corridor/preview.webp)](examples/corridor/README.md)
 
@@ -76,9 +76,9 @@ On macOS or Linux use `python3 -m venv .venv` and `source .venv/bin/activate`, t
 
 ## Use as a skill
 
-The skill directory is `video-to-ue5-open`. To keep this name when cloning, run `git clone https://github.com/quietpilotpeter/video2ue5.git video-to-ue5-open`. Ask your agent to read [SKILL.md](SKILL.md) from this checkout, or copy the whole clean repository to an unused skill folder supported by your agent. Keep virtual environments and generated runs out of the installation. This package uses a distinct skill name and has no automatic installer.
+Extract the skill ZIP or run `git clone https://github.com/quietpilotpeter/video2ue5.git`. Ask Codex to read [SKILL.md](SKILL.md) in the `video2ue5` directory, or copy that directory into your skills folder. Leave out virtual environments and generated files.
 
-> Use $video-to-ue5-open to inspect my clip. Identify lens changes and select a stable segment. Solve its cameras, report gaps, and reserve three views. Build a blockout in a fresh folder and check widths and occlusion at each turn. Preserve the first pass.
+> Use $video2ue5 to inspect my clip. Identify lens changes and select a stable segment. Solve its cameras, report gaps, and reserve three views. Build a blockout in a fresh folder and check widths and occlusion at each turn. Preserve the first pass.
 
 Use English or Simplified Chinese with the same skill. Explicit language requests take priority. HTML pages follow the browser unless you pass `--lang en` or `--lang zh-CN`. Switch at any time with the language button. [Advanced guide](docs/field-guide.md) · [Language options](docs/languages.md)
 

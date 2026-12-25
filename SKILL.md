@@ -1,5 +1,5 @@
 ---
-name: video-to-ue5-open
+name: video2ue5
 description: Reconstruct, refine or check editable Blender and Unreal Engine 5 scenes or objects from photos and video. Use for camera matching, geometry, materials, lighting, rendering or synchronized comparisons. 从照片或视频还原可编辑的 Blender 和 UE5 场景或物件，支持局部修改、结构复核与成片对比。
 ---
 

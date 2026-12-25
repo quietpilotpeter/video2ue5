@@ -1,5 +1,12 @@
 # Changes · 更新记录
 
+## v1.0.2 · Video2UE5
+
+- Use `$video2ue5` in Codex. Cloning the repository or extracting the skill ZIP gives you a `video2ue5` directory. The comparison pages now show the same name.
+- 在 Codex 中用 `$video2ue5` 调用。克隆仓库或解压技能包后，目录名均为 `video2ue5`。对照页同步使用新名称。
+- New UE projects default to `/Game/Video2UE5/Take01`. Pass `--folder` for a different destination. Use the version that registered a render cache to clean it up.
+- 新建 UE 场景默认写入 `/Game/Video2UE5/Take01`，可用 `--folder` 指定其他位置。清理已登记的渲染缓存时请使用登记时的版本。
+
 ## v1.0.1 · Still life · 静物还原
 
 - Fit visible landmarks and silhouette limits together. Leave cropped or hidden edges out and check separate points before adjusting material detail.

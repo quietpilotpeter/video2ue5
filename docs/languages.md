@@ -2,7 +2,7 @@
 
 [简体中文](languages.zh-CN.md) · [English home](../README.md) · [Skill](../SKILL.md)
 
-**One workflow, two languages.** Use the same `$video-to-ue5-open` skill for English or Simplified Chinese. State the output language explicitly or write in your preferred language. A prompt such as “用中文沟通，交付英文报告” keeps the conversation in Chinese and the report in English. Copy paths, CLI options, asset names, schema keys and measurements exactly. Explain errors in the chosen language and retain the original diagnostic for troubleshooting.
+**One workflow, two languages.** Use the same `$video2ue5` skill for English or Simplified Chinese. State the output language explicitly or write in your preferred language. A prompt such as “用中文沟通，交付英文报告” keeps the conversation in Chinese and the report in English. Copy paths, CLI options, asset names, schema keys and measurements exactly. Explain errors in the chosen language and retain the original diagnostic for troubleshooting.
 
 **Offline views.** `structure.py`, `demo.py --out runs/watch`, `examples/dice/run.py`, `make_slider.py`, `compare_details.py`, `light_compare.py` and `light_report.py` accept `--lang auto`, `--lang en` or `--lang zh-CN`. Auto selects Chinese for a Chinese browser locale and English otherwise. Explicit flags set the initial display. The language button preserves the current frame, split, zoom or report selection. Switching uses bundled text and does not call a translation service.
 

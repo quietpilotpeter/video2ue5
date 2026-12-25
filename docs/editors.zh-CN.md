@@ -12,7 +12,7 @@ python tools/doctor.py --blender "$env:BLENDER" --editor "$env:UE_EDITOR"
 python scripts/build_scene.py runs/geometry/scene.json --out runs/take01 --blender "$env:BLENDER" --editor "$env:UE_EDITOR" --frames 0,12,24
 ```
 
-在新目录查看 `scene.blend`、`Studio/Studio.uproject`。UE 中打开 `/Game/VideoToUE5/Take01/L_Scene` 与 `LS_Shot`。UE 和输出文件从第 0 帧开始，Blender 内部从第 1 帧开始。不传 `--frames` 只生成可编辑文件，传 `all` 输出整段。Blender 默认 CPU Cycles 16 个采样，UE 预览来自 SceneCapture2D。正式渲染见 [MRQ](mrq.zh-CN.md)。
+在新目录查看 `scene.blend`、`Studio/Studio.uproject`。UE 中打开 `/Game/Video2UE5/Take01/L_Scene` 与 `LS_Shot`。UE 和输出文件从第 0 帧开始，Blender 内部从第 1 帧开始。不传 `--frames` 只生成可编辑文件，传 `all` 输出整段。Blender 默认 CPU Cycles 16 个采样，UE 预览来自 SceneCapture2D。正式渲染见 [MRQ](mrq.zh-CN.md)。
 
 ## 已有工程
 

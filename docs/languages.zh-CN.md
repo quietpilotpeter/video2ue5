@@ -2,7 +2,7 @@
 
 [English](languages.md) · [中文首页](../README.zh-CN.md) · [技能说明](skill.zh-CN.md)
 
-**一个技能，中英文共用。** 用 `$video-to-ue5-open` 提问，明确指定的语言优先。未指定时跟随提问语言。可以说“用中文沟通，交付英文报告”。路径、参数、资产名、JSON 字段和实测数字保持原样。遇到报错，用选定语言解释并保留原始诊断。
+**一个技能，中英文共用。** 用 `$video2ue5` 提问，明确指定的语言优先。未指定时跟随提问语言。可以说“用中文沟通，交付英文报告”。路径、参数、资产名、JSON 字段和实测数字保持原样。遇到报错，用选定语言解释并保留原始诊断。
 
 **离线页面。** `structure.py`、`demo.py --out runs/watch`、`examples/dice/run.py`、`make_slider.py`、`compare_details.py`、`light_compare.py` 和 `light_report.py` 统一支持 `--lang auto`、`--lang zh-CN` 和 `--lang en`。自动模式下，中文浏览器使用简体中文，其他语言回退到英文。参数只指定初始语言。页面上的语言按钮会保留帧号、分界线、放大位置或报告选项。切换无需联网。
 

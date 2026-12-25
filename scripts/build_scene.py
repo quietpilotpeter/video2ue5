@@ -104,7 +104,7 @@ def main():
     p.add_argument("--blender", type=Path, help="Path to Blender executable")
     p.add_argument("--editor", type=Path, help="Path to UnrealEditor executable")
     p.add_argument("--project", type=Path, help="Existing trusted project. Omit for a new scratch project.")
-    p.add_argument("--folder", default="/Game/VideoToUE5/Take01")
+    p.add_argument("--folder", default="/Game/Video2UE5/Take01")
     p.add_argument("--frames", default="", help="Comma-separated zero-based frame indices, or all")
     p.add_argument("--samples", default=16, type=int)
     p.add_argument("--optix", action="store_true", help="Use supported NVIDIA GPU in Cycles")

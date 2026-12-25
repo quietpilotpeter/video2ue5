@@ -16,7 +16,7 @@ def main():
     p.add_argument("--editor", type=Path)
     p.add_argument("--project", type=Path)
     p.add_argument("--blender", type=Path)
-    p.add_argument("--folder", default="/Game/VideoToUE5/Take01")
+    p.add_argument("--folder", default="/Game/Video2UE5/Take01")
     args = p.parse_args()
     errors = []
     print("Python", sys.version.split()[0], sys.platform)

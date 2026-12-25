@@ -18,7 +18,7 @@ python tools/doctor.py --blender "$env:BLENDER" --editor "$env:UE_EDITOR"
 python scripts/build_scene.py runs/geometry/scene.json --out runs/take01 --blender "$env:BLENDER" --editor "$env:UE_EDITOR" --frames 0,12,24
 ```
 
-The output folder must be new. Without `--project` the runner creates an empty content-only `Studio/Studio.uproject` beside `scene.blend`. It reads `Engine/Build/Build.version` relative to the editor binary. The tested layout is `Engine/Binaries/Win64/UnrealEditor.exe`. Open `/Game/VideoToUE5/Take01/L_Scene` and play `LS_Shot` in Sequencer. Camera keys start at 0 in UE and 1 in Blender.
+The output folder must be new. Without `--project` the runner creates an empty content-only `Studio/Studio.uproject` beside `scene.blend`. It reads `Engine/Build/Build.version` relative to the editor binary. The tested layout is `Engine/Binaries/Win64/UnrealEditor.exe`. Open `/Game/Video2UE5/Take01/L_Scene` and play `LS_Shot` in Sequencer. Camera keys start at 0 in UE and 1 in Blender.
 
 Use `--frames all` for both image sequences, or omit `--frames` for editable files only. Blender uses Cycles on CPU with 16 samples by default. For a cleaner test use `--samples 32`, optionally `--optix` on supported NVIDIA hardware. UE exports per-pose SceneCapture2D LDR previews. The sequence is saved separately. These captures do not invoke Movie Render Queue. For a full-quality shot review [MRQ](../docs/mrq.md) and test temporal behaviour.
 

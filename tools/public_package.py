@@ -101,12 +101,12 @@ def package(data, out):
         new = Path(tmp)/'release.zip'
         with ZipFile(new, 'x') as z:
             for name, content in data.items():
-                member = ZipInfo('video-to-ue5-open/'+name)
+                member = ZipInfo('video2ue5/'+name)
                 member.create_system = 3
                 member.external_attr = 0o100644 << 16
                 z.writestr(member,content,compress_type=ZIP_DEFLATED,compresslevel=9)
         with ZipFile(new) as z:
-            require(len(z.namelist()) == len(data) and all(z.read('video-to-ue5-open/'+n) == v
+            require(len(z.namelist()) == len(data) and all(z.read('video2ue5/'+n) == v
                     for n,v in data.items()), 'ZIP readback failed')
         with new.open('rb') as src, out.open('xb') as dst:
             import shutil

@@ -86,7 +86,7 @@ def register(job, args):
     spec["run"] = run_id(job)
     require(not (job/"plan.json").exists(), "Already planned. Create another run.")
     create(root)  # Never adopt a pre-existing render, project or delivery directory.
-    write(root/".video-to-ue5-open.json", spec)
+    write(root/".video2ue5.json", spec)
     write(job/("batch-" + spec["token"] + ".json"), spec)
     print(root)
 
@@ -106,7 +106,7 @@ def inventory(job):
         root = directory(Path(spec["cache"]))
         require(root not in caches and root != job and job not in root.parents and root not in job.parents, root)
         require(spec["run"] == run and entry.name == "batch-" + spec["token"] + ".json"
-                and read(root/".video-to-ue5-open.json") == spec, f"Registration mismatch: {root}")
+                and read(root/".video2ue5.json") == spec, f"Registration mismatch: {root}")
         caches.add(root)
         for prefix, start, count in spec["series"]:
             start, count = int(start), int(count)

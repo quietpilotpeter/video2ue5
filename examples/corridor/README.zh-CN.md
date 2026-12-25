@@ -1,6 +1,6 @@
 # 从彩墙走到玻璃门 · 4K 走廊对比
 
-[观看 4K 实拍与 UE5 对比](Corridor-4K.mp4) · [下载 MP4](https://github.com/quietpilotpeter/video2ue5/releases/download/v1.0.1/Corridor-4K.mp4) · [English](README.md) · [返回首页](../../README.zh-CN.md)
+[观看 4K 实拍与 UE5 对比](Corridor-4K.mp4) · [下载 MP4](https://github.com/quietpilotpeter/video2ue5/releases/download/v1.0.2/Corridor-4K.mp4) · [English](README.md) · [返回首页](../../README.zh-CN.md)
 
 [![入口彩墙和出口玻璃门，每组左侧为实拍，右侧为 UE5](comparison.jpg)](Corridor-4K.mp4)
 

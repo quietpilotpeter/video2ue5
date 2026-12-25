@@ -41,19 +41,27 @@ class ReleaseTests(unittest.TestCase):
             self.assertNotEqual(cli("--out", dest).returncode, 0)
             self.assertFalse((dest/"blockout").exists())
 
+    def test_skill_name_and_prompt(self):
+        skill = (ROOT/"SKILL.md").read_text(encoding="utf8").split("---", 2)[1].splitlines()
+        self.assertIn("name: video2ue5", skill)
+        ui = (ROOT/"agents/openai.yaml").read_text(encoding="utf8")
+        self.assertIn('display_name: "Video2UE5"', ui)
+        self.assertIn("$video2ue5 ", ui)
+
     def test_both_homepages_offer_the_same_release(self):
         version = (ROOT/"VERSION").read_text(encoding="utf8").strip()
         movie = "examples/corridor/Corridor-4K.mp4"
         for name in ("README.md", "README.zh-CN.md"):
             doc = (ROOT/name).read_text(encoding="utf8")
             self.assertEqual(doc.splitlines()[0], "# Video2UE5")
-            self.assertIn("git clone https://github.com/quietpilotpeter/video2ue5.git video-to-ue5-open", doc)
+            self.assertIn("git clone https://github.com/quietpilotpeter/video2ue5.git", doc)
+            self.assertIn("$video2ue5 ", doc)
             self.assertIn(f"({movie})", doc)
             self.assertIn("(examples/dice/review.html)", doc)
             self.assertNotIn("/blockout/review.html", doc)
             if "-" not in version:
                 self.assertIn(f"[v{version}](CHANGELOG.md)", doc)
-                self.assertIn(f"/releases/download/v{version}/video-to-ue5-open-v{version}.zip)", doc)
+                self.assertIn(f"/releases/download/v{version}/video2ue5-v{version}.zip)", doc)
                 self.assertIn(f"/releases/download/v{version}/Corridor-4K.mp4)", doc)
 
     def test_showcase_links_and_media(self):
@@ -99,10 +107,11 @@ class ReleaseTests(unittest.TestCase):
                 package(data,a)
             with ZipFile(a) as z:
                 self.assertEqual(len(z.namelist()),len(data))
-                self.assertIn('video-to-ue5-open/examples/corridor/source.json',z.namelist())
+                self.assertEqual({p.split("/")[0] for p in z.namelist()}, {"video2ue5"})
+                self.assertIn('video2ue5/examples/corridor/source.json',z.namelist())
                 videos = [k for k in z.namelist() if k.endswith(('.mp4','.gif','.webm','.mov'))]
-                self.assertEqual(videos, ['video-to-ue5-open/examples/corridor/Corridor-4K.mp4'])
-                self.assertIn('video-to-ue5-open/examples/corridor/comparison.jpg', z.namelist())
+                self.assertEqual(videos, ['video2ue5/examples/corridor/Corridor-4K.mp4'])
+                self.assertIn('video2ue5/examples/corridor/comparison.jpg', z.namelist())
 
 
 @unittest.skipUnless(os.getenv('BLENDER'), 'Set BLENDER to test the reopened scene')
