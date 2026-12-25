@@ -1,0 +1,176 @@
+{
+  "source": "Passage analytic reference, original dimensions",
+  "holdout": [
+    2,
+    5
+  ],
+  "tolerance_px": 1.0,
+  "walls": [
+    "West",
+    "East",
+    "Back",
+    "Partition"
+  ],
+  "boxes": [
+    "Slab",
+    "Box"
+  ],
+  "openings": {
+    "Passage": {
+      "wall": "Partition",
+      "size_m": [
+        1.12,
+        2.22
+      ],
+      "tolerance_m": 0.002,
+      "views": [
+        [
+          2,
+          [
+            440.5882352941177,
+            413.8529411764706
+          ],
+          [
+            550.9411764705883,
+            413.8529411764706
+          ],
+          [
+            550.9411764705883,
+            195.1176470588235
+          ],
+          [
+            440.5882352941177,
+            195.1176470588235
+          ]
+        ],
+        [
+          5,
+          [
+            348.13658536585365,
+            425.25853658536585
+          ],
+          [
+            467.2390243902439,
+            425.25853658536585
+          ],
+          [
+            467.2390243902439,
+            189.18048780487803
+          ],
+          [
+            348.13658536585365,
+            189.18048780487803
+          ]
+        ]
+      ]
+    }
+  },
+  "routes": {
+    "Feed": [
+      [
+        "Tee",
+        "Supply"
+      ],
+      [
+        "End",
+        "Tee"
+      ],
+      [
+        "Branch",
+        "Tee"
+      ]
+    ]
+  },
+  "diameters": {
+    "Feed": {
+      "diameter_m": 0.08,
+      "tolerance_m": 0.002
+    }
+  },
+  "bounds": {
+    "Box": {
+      "center_m": [
+        -0.84,
+        5.045,
+        1.46
+      ],
+      "size_m": [
+        0.22,
+        0.09,
+        0.32
+      ],
+      "yaw": 0,
+      "tolerance_m": 0.002,
+      "tolerance_deg": 0.1
+    },
+    "Back": {
+      "center_m": [
+        0,
+        5.3,
+        1.4
+      ],
+      "size_m": [
+        2.6,
+        0.14,
+        2.8
+      ],
+      "yaw": 0,
+      "tolerance_m": 0.002,
+      "tolerance_deg": 0.1
+    }
+  },
+  "visibility": [
+    {
+      "target": "PanelFace",
+      "xyz": [
+        -0.84,
+        4.99,
+        1.46
+      ],
+      "views": [
+        [
+          2,
+          "blocked"
+        ],
+        [
+          5,
+          "clear"
+        ]
+      ]
+    }
+  ],
+  "positions": {
+    "Supply": {
+      "xyz": [
+        -0.93,
+        2.7,
+        2.46
+      ],
+      "tolerance_m": 0.01
+    },
+    "Tee": {
+      "xyz": [
+        0,
+        2.7,
+        2.46
+      ],
+      "tolerance_m": 0.01
+    },
+    "End": {
+      "xyz": [
+        0.93,
+        2.7,
+        2.46
+      ],
+      "tolerance_m": 0.01
+    },
+    "Branch": {
+      "xyz": [
+        0,
+        4.8,
+        2.46
+      ],
+      "tolerance_m": 0.01
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "source_id": null,
+  "source_sha256": null,
+  "interval_seconds": null,
+  "skill_version": "0.9.1-dev",
+  "agent": null,
+  "run": "first",
+  "holdout_frames": [],
+  "tolerance_px": null,
+  "first_pass_minutes": null,
+  "human_interventions": null,
+  "missing_camera_frames": null,
+  "structure_report": null,
+  "failed_checks_by_kind": null,
+  "unverified_relationships": [],
+  "blind_findings": [],
+  "revision_report": null,
+  "fresh_holdout_frames": [],
+  "revision_minutes": null
+}

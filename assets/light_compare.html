@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title data-zh-text="光照与色彩 · 同机位对照">Lighting and colour comparison</title>
+<style>
+:root{--bg:#101316;--surface:#191d21;--line:#32383e;--text:#eef1f2;--muted:#a8b1bb;--mint:#86dfc3;--warm:#ffbd87}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.55 "Segoe UI","Microsoft YaHei UI",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1640px;margin:auto;padding:22px 3vw}header,.row,.sub{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between}
+h1{font-size:23px;line-height:1.3;font-weight:600;letter-spacing:.03em;margin:0}header{padding-bottom:16px;border-bottom:1px solid var(--line)}h1 span{font:600 11px/1.2 Consolas;letter-spacing:.15em;color:var(--mint);display:block;margin-bottom:7px}
+button{cursor:pointer;color:var(--muted);font:inherit;font-size:13px;border:1px solid var(--line);border-radius:6px;padding:6px 12px;background:var(--surface);transition:background .15s}
+button:hover{background:#2a3436;color:white}button.on{background:#b0eadb;color:#121e20;border-color:transparent;font-weight:600}
+#scenes button{padding:9px 16px;font-size:14px}.buttons{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.muted,small{color:var(--muted)}small{font-size:12px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;margin-top:18px}.panel{min-width:0}.sub{gap:6px;margin-bottom:12px}
+#frame{position:relative;overflow:hidden;user-select:none;border-radius:7px;aspect-ratio:16/9;background:#090c0e;--split:50%}#frame .f{position:absolute;inset:0}
+#frame img{display:block;width:100%;height:100%;object-fit:contain}#left{clip-path:inset(0 calc(100% - var(--split)) 0 0)}.tag{position:absolute;top:12px;left:12px;z-index:2;font-size:14px;color:white;background:#0a0d11c7;border:1px solid #ffffff2b;padding:4px 10px;border-radius:5px}
+#right .tag{left:auto;right:12px}#sep{position:absolute;left:var(--split);top:0;bottom:0;width:2px;background:#fff9e2;box-shadow:0 0 5px #1118}
+#sep:before{content:"‹  ›";position:absolute;top:50%;color:#192225;font:bold 20px/34px Arial;white-space:pre;transform:translate(-50%,-50%);background:#fff9e2;border-radius:50%;text-align:center;width:34px;box-shadow:0 0 8px #0004}
+#handle{z-index:4;position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:ew-resize;touch-action:none}#frame:focus-within{outline:2px solid var(--mint)}
+#frame.single #sep,#frame.single #handle,#frame.single #left,#frame.four .f,#frame.four #sep,#frame.four #handle,#quad{display:none}
+#frame.four #quad{display:grid;width:100%;height:100%;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:2px}
+#quad div{position:relative;min-width:0;min-height:0}#quad .tag{top:8px;left:8px;font-size:12px}
+.frameRow{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:8px 0}.frameRow small{display:inline-block;width:72px}.frameRow button{font-family:Consolas,monospace;padding:4px 8px;min-width:42px;position:relative}
+.flag:after{content:"";position:absolute;top:4px;right:3px;width:5px;height:5px;border-radius:50%;background:var(--warm)}
+.hint{margin:9px 0 13px}.side{background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:17px}
+h2{font-size:17px;font-weight:600;margin:0}table{width:100%;font-size:13px;text-align:right;border-collapse:collapse;margin:10px 0}th,td{padding:6px 3px;border-bottom:1px solid var(--line)}th{font-weight:400;color:var(--muted)}th:first-child,td:first-child{text-align:left}td:last-child{font-weight:600}
+.ok{color:var(--mint)}.bad{color:var(--warm)}p{font-size:13px;line-height:1.7;margin:7px 0}#eyes{border-top:1px solid var(--line);padding-top:12px;margin-top:10px}
+#decision{font-size:13px}.stats{margin-top:20px;padding-top:14px;border-top:1px solid var(--line)}.stats td,.stats th{padding:9px 10px}.overflow{overflow-x:auto}.stats table{min-width:620px}
+footer{margin-top:14px;color:var(--muted);font-size:12px;padding:12px 0}b{font-weight:600}#note{margin-top:12px}
+@media(max-width:1050px){.grid{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr;column-gap:20px}#eyes{border:0;padding:0;margin:0}}
+@media(max-width:650px){main{padding:14px}.side{display:block}#eyes{margin-top:15px}#scenes button{padding:6px 8px}.buttons button{font-size:12px;padding:5px 8px}h1{font-size:20px}.frameRow small{width:100%}.tag{font-size:12px;top:5px}.grid{gap:12px}#quad .tag{font-size:10px;top:3px;left:3px;padding:0 3px}}
+#language{color:var(--mint,var(--good));min-width:82px}header h1{overflow-wrap:anywhere}
+</style></head>
+<body><main>
+<header><h1><span>UE5　 /　 LIGHT &amp; COLOR</span><b data-zh-text="光照与色彩 · 同机位对照">Lighting and colour comparison</b></h1><div id="scenes" class="buttons"></div><button id="language" type="button"></button></header>
+<div class="grid"><section class="panel">
+<div class="sub"><div class="buttons" id="modes"></div><div class="buttons" id="versions"></div></div>
+<div id="frame">
+ <div id="right" class="f"><img alt="Selected frame" data-zh-alt="选中画面"><span class="tag"></span></div>
+ <div id="left" class="f"><img alt="Reference frame" data-zh-alt="左侧对照"><span class="tag"></span></div>
+ <div id="sep"></div><input id="handle" type="range" min="0" max="1000" value="500" aria-label="Drag to compare" data-zh-aria-label="左右拖动对照">
+ <div id="quad"></div>
+</div>
+<div class="row hint"><small id="keys"></small><small id="dims"></small></div>
+<div id="frames"></div>
+</section>
+<aside class="side"><section><div class="row"><h2 id="current"></h2><small id="group"></small></div>
+<div id="scores"></div><small><span data-zh-text="与实拍的误差越低越好。新版相对原版的变化">Lower error is better. Changes from baseline</span>　<span class="ok" data-zh-text="改善">Improved</span>　<span class="bad" data-zh-text="退步">Worse</span></small>
+<p id="warning" class="bad"></p></section>
+<section id="eyes"><b id="judge"></b><p id="reason"></p><small id="info"></small><p class="muted" id="note"></p></section>
+</aside></div>
+<section class="stats"><div class="row"><h2 data-zh-text="分组复核">Review by group</h2><div id="cohorts" class="buttons"></div></div>
+<div class="overflow" id="summary"></div><div id="decision"></div>
+</section>
+<footer><span data-zh-text="原版为已有场景，保留了此前的灯光和相机设置。若有上轮，则为此前的校准结果。原始测量来自同机位出帧，页面用压缩预览。">The baseline keeps the original lights and camera. Previous refers to the last calibration, when available. Scores use matched original frames. The browser shows compressed previews.</span><br><span data-zh-text="亮度按区块计算 Y′ 绝对差，色度取 Lab 色度平面距离，反差取 P90 与 P10 跨度的绝对差。冷暖和绿洋红分别取近中性色 b* 和 a* 的平均偏差绝对值。遮挡、材质和几何都会影响结果。">Luma measures absolute tile differences in Y′, chroma uses Lab a* and b*, and contrast compares the P90–P10 range. Warmth and tint measure absolute mean b* and a* shifts on neutral samples. Occlusion, materials and geometry also contribute.</span><br><span data-zh-text="回归与复测帧用于排查问题。最终预留帧和本次新测帧来自同一段拍摄，不能代表其他场景。静帧检查不包含运动稳定性。">Regression frames and repeat checks help locate problems. Held-out and new views are from this recording only. Check motion separately.</span></footer>
+</main>
+<script id="payload" type="application/json">__DATA__</script>
+<script>
+/*LANGUAGE*/
+const data=JSON.parse(document.getElementById("payload").textContent),$=x=>document.getElementById(x);
+let title,metrics;
+function nameFields(){
+ title=t({real:"Footage",base:"Baseline",old:"Previous",new:"New"},
+         {real:"实拍",base:"原版",old:"上轮",new:"新版"});
+ metrics=t({tile_y_mae:"Luma",chroma_ab:"Chroma",contrast_error:"Contrast",cast_error:"Cast",warm_error:"Warmth",tint_error:"Tint",saturation_error:"Saturation"},
+           {tile_y_mae:"亮度",chroma_ab:"色度",contrast_error:"反差",cast_error:"综合偏色",warm_error:"冷暖",tint_error:"绿洋红",saturation_error:"饱和度"});
+}
+let s,r,si=0,group='all',mode='real',ver='new';
+function cohort(k){return ({all:t('All','全部'),fresh:s.cohorts.holdout?t('Retest','新增复测'):t('New views','本次新测'),repeat:t('Regression','旧帧回归'),holdout:t('Final holdout','最终预留'),validation:t('Held out','预留帧')})[k]||k}
+function make(tag,cls,t){let a=document.createElement(tag);a.className=cls||"";if(t!==undefined)a.textContent=t;return a}
+function buttons(box,items,sel,fn){box.replaceChildren();for(let [k,v] of items){let b=make('button',k===sel?'on':'',v);b.onclick=()=>fn(k);b.setAttribute('aria-pressed',k===sel);box.append(b)}}
+const delta=(a,b)=>Math.abs(a-b)<.005?'':(b<a?'ok':'bad');
+function table(rows){let el=make('table');rows.forEach((arr,n)=>{let tr=make('tr');for(let t of arr){let [label,cls]=Array.isArray(t)?t:[t,''];tr.append(make(n?'td':'th',cls,label))}el.append(tr)});return el}
+function move(id){r=s.frames.find(a=>a.id===id)||s.frames[0];display()}
+function scene(i){s=data.scenes[i];si=i;group='all';ver='new';mode='real';buttons($("scenes"),data.scenes.map((x,j)=>[j,x.name]),si,scene);move(i===0&&data.first!=null?data.first:s.priority[0]);summary()}
+function view(){
+ let cmp=['base','old','new'].filter(k=>r.scores[k]),ct=cmp.length===3;
+ buttons($("modes"),[['real',t('Footage split','实拍滑块')],['base',t('Baseline split','原版滑块')],['single',t('Single','单幅')],['four',ct?t('Grid','四格'):t('Side by side','并排')]],mode,v=>{mode=v;if(v==='base'&&ver==='base')ver='new';view()});
+ let set=mode==='single'?['real',...cmp]:cmp.filter(k=>k!==mode);
+ if(!set.includes(ver))ver='new';
+ buttons($("versions"),mode==='four'?[]:set.map(k=>[k,title[k]]),ver,v=>{ver=v;view()});
+ let box=$('frame');box.className=mode;box.style.aspectRatio=r.size.join('/');
+ function image(item,key){item.querySelector("img").src=r.images[key];item.querySelector("img").alt=title[key];item.querySelector(".tag").textContent=title[key]}
+ if(mode==='four'){
+  $("quad").replaceChildren();
+ for(let k of ['real',...cmp]){let el=make('div');el.append(make("img"),make("span","tag"));image(el,k);$("quad").append(el)}
+ }else{image($('right'),ver);image($('left'),mode==='base'?'base':'real')}
+ $('dims').textContent=r.size.join(' × ')+'　·　'+s.level;
+ $('keys').textContent=(['real','base'].includes(mode)?t('Drag divider · ','拖动分界线　·　'):'')+t('Arrow keys change frames · 1 Baseline  ','方向键换帧　·　1 原版　')+(ct?t('2 Previous  ','2 上轮　'):'')+t('3 New','3 新版');
+}
+function display(){
+ view();
+ let reg=s.flags.filter(f=>f[0]===r.id);
+ $('current').textContent=t('Frame '+r.id,'第 '+r.id+' 帧');$('group').textContent=cohort(r.cohort);
+ $('warning').textContent=reg.length?t('Review  ','需复查　')+reg.map(f=>metrics[f[2]]||(f[1]==='clipping'?t('Clipped highlights','高光剪切'):t('Missing neutral sample','缺少中性参照'))).join(t(', ','、')):'';
+ let k=['base','old','new'].filter(x=>r.scores[x]);
+ $('scores').replaceChildren(table([[t('Error','误差'),...k.map(v=>title[v])],...Object.entries(metrics).map(([n,t])=>[t,...k.map(v=>[r.scores[v][n].toFixed(2),v==='new'?delta(r.scores.base[n],r.scores[v][n]):''])])]));
+ const vote=r.vote;
+ const versions=vs=>vs.map(k=>title[k]).join(t(', ','、'));
+ $('judge').textContent=vote?(data.reviewer||t('Blind review','看图盲评'))+' · '+versions(vote.best)
+    +(vote.best.length>1?t(' tied',' 并列'):t(' closest',' 更接近')):t('No visual review yet','尚未看图复核');
+ $('reason').textContent=vote?vote.reason.replace(/(?<![a-zA-Z])[ABC](?![a-zA-Z])/g,c=>title[vote.labels[c]]??c):'';
+ $('info').textContent=vote&&vote.reject.length?t('Visible loss  ','明显损失　')+versions(vote.reject):'';
+ $('note').textContent=s.notes;
+ $('frames').replaceChildren();
+ for(let c of Object.keys(s.cohorts).sort((a,b)=>['repeat','fresh','holdout'].indexOf(a)-['repeat','fresh','holdout'].indexOf(b))){
+  let row=make('div','frameRow');buttons(row,s.frames.filter(f=>f.cohort===c).map(f=>[f.id,String(f.id).padStart(3,'0')]),r.id,move);
+  for(let x of row.children){if(s.flags.some(f=>f[0]===Number(x.textContent)))x.classList.add("flag")}
+  row.prepend(make("small","",cohort(c)));$('frames').append(row)
+ }
+}
+function summary(){
+ let maps={all:s.all,...s.cohorts},m=maps[group],rows=s.frames.filter(f=>group==='all'||f.cohort===group);
+ const order=['all','repeat','fresh','holdout'];
+ buttons($("cohorts"),Object.keys(maps).sort((x,y)=>(order.includes(x)?order.indexOf(x):5)-(order.includes(y)?order.indexOf(y):5)).map(g=>[g,cohort(g)+' '+maps[g].n]),group,v=>{group=v;summary()});
+ let head=[t('Mean','均值'),...Object.values(metrics)];
+ $('summary').replaceChildren(table([head,...['base','old','new'].filter(id=>m.means[id]).map(id=>[title[id],...Object.keys(metrics).map(k=>[m.means[id][k].toFixed(2),id==='new'?delta(m.means.base[k],m.means[id][k]):''])])]));
+ let stats=rows.filter(x=>x.vote&&x.vote.best.includes('new')),ties=stats.filter(x=>x.vote.best.length>1);
+ const wins=stats.length-ties.length;
+ let note=rows.every(x=>x.vote)?t(
+   `Blind review gave the new version ${wins} wins and ${ties.length} ties. `,
+   `盲评中新版单独胜出 ${wins} 组，并列 ${ties.length} 组。`):t('No complete blind review for this group. ','本组缺少盲评。');
+ let msg=s.decision==='candidate_for_motion_test'?t('Still checks passed. Check the moving shot next.','静帧通过，仍需检查连续镜头。'):t('Keep the baseline until the differences have been reviewed.','保留原版，复查差异后再决定是否采用。');
+ let flags=s.flags.map(f=>typeof f[0]==="number"?String(f[0]):cohort(f[0]));
+ const flagged=[...new Set(flags)].join(t(', ','、'));
+ let f=t(`Fit views ${s.fit} · comparison views ${s.frames.length}.`,`全场景共 ${s.fit} 个拟合机位，${s.frames.length} 个对照机位。`)
+   +(flags.length?t(` Orange dots mark items to review · ${flagged}.`,`橙点提示复查，涉及 ${flagged}。`):'');
+ $('decision').replaceChildren(make('p','',note+msg),make('small','',f))
+}
+$('handle').oninput=()=>$('frame').style.setProperty('--split',$('handle').value/10+'%');
+document.onkeydown=e=>{
+ if(e.altKey||e.metaKey||e.ctrlKey)return;
+ if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+  if(document.activeElement===$('handle'))return;
+  e.preventDefault();move(s.frames[(s.frames.indexOf(r)+(e.key==='ArrowRight'?1:-1)+s.frames.length)%s.frames.length].id)
+ }else if(['1','2','3'].includes(e.key)){
+  let v=['base','old','new'][Number(e.key)-1];if(!r.scores[v])return;
+  if(mode==='four'||mode===v)mode='real';ver=v;view()
+ }
+};
+onLanguage(()=>{
+ nameFields();
+ if(!s)scene(0);else{display();summary()}
+})
+</script></body></html>

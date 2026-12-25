@@ -1,0 +1,24 @@
+{
+  "en": {
+    "title": "Apartment walkthrough",
+    "leftLabel": "Footage",
+    "rightLabel": "UE5",
+    "note": "Pause at the living room to compare the window light, TV reflection and shadows under the table.",
+    "chapters": {
+      "0": "Entry", "40": "Bathroom", "78": "Window", "106": "Living room",
+      "136": "Doorway", "179": "Bedroom", "235": "Desk", "297": "Dining area",
+      "355": "Kitchen", "430": "Vanity", "480": "Shower"
+    }
+  },
+  "zh-CN": {
+    "title": "公寓走拍对照",
+    "leftLabel": "实拍",
+    "rightLabel": "UE5",
+    "note": "在客厅暂停，拖动分界线，看看窗边的亮度、电视反光和茶几下的阴影。",
+    "chapters": {
+      "0": "入户", "40": "卫生间", "78": "窗边", "106": "客厅",
+      "136": "卧室门口", "179": "卧室", "235": "书桌", "297": "餐区",
+      "355": "厨房", "430": "洗手台", "480": "淋浴间"
+    }
+  }
+}

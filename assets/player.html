@@ -1,0 +1,229 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-zh-text="参考对比">Reference</title><link rel="icon" href="data:,">
+<style>
+:root{color-scheme:dark;--gold:#fad19a;--mint:#a2ebd2;--fg:#f2f2ef;--muted:#acb7bc;--gap:clamp(12px,2.3vh,27px)}
+*{box-sizing:border-box}
+body{margin:0;background:#101517;color:var(--fg);font:15px/1.5 "Segoe UI","Microsoft YaHei",sans-serif}
+main{width:min(96vw,max(590px,(100dvh - 286px)*var(--aspect,1.778)),2100px);margin:auto;padding:var(--gap) 0 10px}
+header,.commands,.row,.group,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{margin-bottom:16px;flex-wrap:wrap}
+h1{font:400 clamp(24px,2.08vw,38px)/1.2 Georgia,serif;letter-spacing:-.03em;margin:2px 0}h1 i{font-weight:400;color:var(--gold)}
+small{color:var(--mint);font:600 11px/1.4 "Segoe UI",sans-serif;letter-spacing:.19em}
+button,a{color:inherit;text-decoration:none;font:inherit;cursor:pointer;border:1px solid transparent;background:none;border-radius:7px;padding:7px 13px;white-space:nowrap}button:hover,a:hover{background:#2a363b}button[aria-pressed=true]{background:#1d3935;border-color:#4d8176;color:var(--mint)}
+button:focus-visible,a:focus-visible,#picture:focus-visible{outline:2px solid var(--mint)}
+.mode{gap:3px;background:#192226;border:1px solid #304047;padding:3px;border-radius:10px}
+#screen{background:#0b1012;border-radius:8px;overflow:hidden;box-shadow:0 16px 54px #0003}
+#screen:fullscreen{display:flex;flex-direction:column;justify-content:center;background:#070809}
+#screen:fullscreen #picture{width:min(100vw, (100vh - 72px)*var(--aspect,1.778));margin:auto}
+#picture{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:16/9;background:#0a0e10;cursor:ew-resize;touch-action:none;user-select:none;--split:50%}
+video{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+#left{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+label{display:flex;gap:.52em;align-items:center;position:absolute;top:5%;padding:.32em .75em .38em;border-radius:.46em;background:#10161bd9;border:1px solid #ffffff30;font:600 clamp(14px,1.4vw,32px)/1.42 "Segoe UI","Microsoft YaHei",sans-serif;box-shadow:0 2px 13px #0002}
+label::before{content:"";background:var(--gold);width:.39em;height:.39em;border-radius:50%}#labelA{left:2.75%}#labelB{right:2.75%}#labelB::before{background:var(--mint)}
+#picture *{pointer-events:none}
+#bar{position:absolute;top:0;bottom:0;left:var(--split);width:2px;transform:translateX(-50%);background:#fffffcf7;box-shadow:0 0 8px #0008}
+#bar b{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:clamp(29px,3.2vw,60px);aspect-ratio:1;border:1.7px solid #ffffffe6;background:#11191df2;box-shadow:0 2px 18px #1118;border-radius:50%;display:grid;place-items:center}
+#bar b svg{width:78%}
+#picture:active b{background:#15443b}
+#msg{position:absolute;inset:0;display:grid;place-items:center;background:#0c141ad9;font-size:16px;text-align:center;padding:4vw;color:#e9d7b8}
+#msg:empty{display:none}
+.commands{background:#1a2226;padding:11px 18px;gap:12px;min-height:62px}
+.commands button{padding:6px;display:grid;place-items:center}
+svg{fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;display:block;width:22px;aspect-ratio:1}
+#play{background:var(--mint);color:#0a2120;border-radius:50%;width:36px;min-width:36px;height:36px}
+#play:hover{background:#e0fff1}
+#time{font:500 14px/1.4 Consolas,monospace;font-variant-numeric:tabular-nums;white-space:nowrap;color:#ccdadb}#time strong{font-weight:600;color:white}
+input{width:100%;accent-color:var(--mint);cursor:pointer;min-width:30px}
+#frame{font-size:13px;color:var(--muted);min-width:56px;text-align:right}
+nav{flex-wrap:wrap;color:#d5dcde;margin-top:10px;justify-content:flex-start;gap:7px}
+nav button{font-size:14px;border:1px solid #324048;color:#d4dddf;padding:6px 12px}
+nav button span{font:12px Consolas,monospace;color:var(--gold);margin-right:9px}
+.note{margin-top:12px;font-size:14px;color:#d2ddde}nav button[aria-pressed=true] span{color:inherit}
+footer{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--muted);font-size:13px;margin-top:9px;flex-wrap:wrap}
+footer a{color:var(--mint);padding:3px 5px}
+@media(max-width:860px){.commands{gap:5px;padding:7px;min-height:48px}.commands button{padding:3px}#frame,.step,#time span{display:none!important}header{gap:7px}button{padding:5px 9px}body{font-size:13px}nav button{font-size:13px;padding:4px 9px}}
+#language{color:var(--mint);border-color:#395655;min-width:78px;font-size:14px}
+header>div:first-child{flex:1;min-width:min(100%,212px);overflow-wrap:anywhere}
+header .group{flex-wrap:wrap}
+nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(144px,1fr))}
+nav button{text-align:left;overflow-wrap:anywhere;white-space:normal}
+:lang(zh-CN) h1{font-family:"Microsoft YaHei",sans-serif;font-size:clamp(23px,2vw,32px);letter-spacing:.025em}
+@media(max-width:560px){nav{grid-template-columns:repeat(2,minmax(0,1fr))}nav button{padding:6px}nav button span{margin-right:5px;font-size:11px}}
+@media(max-width:380px){#time{display:none}}
+/* Portrait clips keep their full frame and transport above the fold. */
+@media(min-width:880px) and (orientation:landscape){
+  .portrait main{width:min(94vw,calc((100dvh - 110px)*var(--aspect) + 420px));min-width:740px;display:grid;grid-template-columns:minmax(364px,1fr) 362px;column-gap:34px;align-items:start}
+  .portrait #screen:not(:fullscreen){grid-row:1/6;grid-column:1}
+  .portrait #screen:not(:fullscreen) #picture{width:min(100%,(100dvh - 125px)*var(--aspect));min-width:230px;margin:auto}
+  .portrait #screen:not(:fullscreen) .commands{padding:9px;gap:5px}
+  .portrait #screen:not(:fullscreen) .commands button{padding:3px}
+  .portrait #screen:not(:fullscreen) #time span{display:none}
+  .portrait header,.portrait nav,.portrait footer,.portrait .note{grid-column:2}
+  .portrait header{align-self:end;margin-bottom:6px}
+  .portrait h1{font-size:clamp(24px,2.1vw,32px);margin-top:9px}
+  .portrait label{font-size:clamp(12px,1.55vh,20px)}
+  .portrait nav{grid-template-columns:1fr 1fr}
+  .portrait nav button{padding:7px 6px;font-size:13px}
+  .portrait nav button span{margin-right:6px}
+  .portrait header .mode button{padding:6px 10px}
+  .portrait footer{line-height:1.8}
+  .portrait #bar b{width:clamp(28px,4.5vh,40px)}
+}
+@media(max-width:879px),(orientation:portrait){
+  .portrait #screen:not(:fullscreen) #picture{width:min(100%,max(210px,(100dvh - 182px)*var(--aspect)));margin:auto}
+  .portrait label{font-size:12px}
+}
+</style></head><body>
+<main>
+<header><div><small id="spec"></small><h1 id="name" data-zh-text="参考对比">Reference</h1></div>
+<div class="group mode" role="group" aria-label="Select comparison" data-zh-aria-label="选择对比方式">
+<button id="real" aria-pressed="true" data-zh-text="参考对比">Reference</button><button id="prev" aria-pressed="false" data-zh-text="修改前后">Before / after</button></div>
+<button type="button" id="language"></button></header>
+<section id="screen">
+<div id="picture" tabindex="0" role="slider" aria-label="Drag to compare" data-zh-aria-label="拖动对比" aria-valuenow="50" aria-valuemin="0" aria-valuemax="100">
+<video id="right" preload="auto" muted playsinline disablepictureinpicture></video>
+<video id="left" preload="auto" muted playsinline disablepictureinpicture></video>
+<label id="labelA">Source</label><label id="labelB">UE5</label>
+<div id="bar"><b><svg viewBox="0 0 32 32"><path d="M12 10l-6 6 6 6m8-12 6 6-6 6"/></svg></b></div>
+<div id="msg">Loading clips…</div></div>
+<div class="commands">
+<button id="play" title="Play or pause" data-zh-title="播放或暂停" aria-label="Play"></button>
+<button class="step" id="back" title="Previous frame" data-zh-title="上一帧" aria-label="Previous frame" data-zh-aria-label="上一帧"><svg viewBox="0 0 24 24"><path d="M6 5v14m13-14L9 12l10 7z"/></svg></button>
+<button class="step" id="ahead" title="Next frame" data-zh-title="下一帧" aria-label="Next frame" data-zh-aria-label="下一帧"><svg viewBox="0 0 24 24"><path d="M18 5v14M5 5l10 7-10 7z"/></svg></button>
+<div id="time"><strong id="clock">00:00.00</strong><span> / <span id="duration"></span></span></div>
+<input type="range" min="0" max="1" value="0" id="seek" step="1" aria-label="Seek" data-zh-aria-label="跳转">
+<div id="frame">F0000</div>
+<button id="sound" aria-label="Toggle audio" data-zh-aria-label="切换声音" title="Toggle audio" data-zh-title="切换声音"></button>
+<button id="reset" aria-label="Centre divider" data-zh-aria-label="分界线居中" title="Centre divider" data-zh-title="分界线居中"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M12 2v20"/></svg></button>
+<button id="full" aria-label="Full screen" data-zh-aria-label="全屏" title="Full screen" data-zh-title="全屏"><svg viewBox="0 0 24 24"><path d="M3 9V4h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+</div></section>
+<nav id="chapters" aria-label="Chapters" data-zh-aria-label="章节"></nav>
+<div class="note" id="note"></div>
+<footer><div data-zh-text="拖动对比 · 空格播放或暂停 · 左右键逐帧 · 双击居中">Drag to compare · Space to play · Arrow keys to step · Double-click to centre</div>
+<div><a id="movie" data-zh-text="打开对比影片 ↗">Open comparison film ↗</a></div></footer>
+</main>
+<script>
+'use strict';
+/*LANGUAGE*/
+const $=id=>document.getElementById(id),L=$('left'),R=$('right'),scene=$('picture'),ctrl=$('seek'),cfg=/*CONFIG*/null;
+const {fps,real,prev,current,pts,width,height}=cfg, last=cfg.frames-1;
+const clip=(n,a,b)=>Math.max(a,Math.min(n,b)),pad=(x,n=2)=>String(x).padStart(n,'0');
+function timestamp(i){
+ const cs=Math.round(i*100/fps);
+ return pad(Math.floor(cs/6000))+':'+pad(Math.floor(cs/100)%60)+'.'+pad(cs%100)
+}
+
+$('spec').textContent=width+' × '+height+'　/　'+Number(fps.toFixed(3))+' FPS';
+$('duration').textContent=timestamp(cfg.frames);
+
+document.documentElement.classList.toggle('portrait',height>width);
+document.documentElement.style.setProperty('--aspect',width/height);scene.style.setProperty('--aspect',width/height);ctrl.max=last;scene.style.aspectRatio=width+'/'+height;
+if(!prev)$('prev').parentElement.style.display='none';
+if(!cfg.sound)$('sound').style.display='none';
+if(cfg.movie)$('movie').href=cfg.movie;
+else $('movie').style.display='none';
+let x=50,i=0,playing=false,isOld=false,active=-1,token=0,drag=false,loading=true;
+const draw=(id,d)=>$(id).innerHTML='<svg viewBox="0 0 24 24"><path d="'+d+'"/></svg>';
+function renderButtons(){
+ draw('sound',R.muted?'M11 4L5 9H2v6h3l6 5zM16 9l6 6m0-6-6 6':'M11 4L5 9H2v6h3l6 5zM15 8q4 4 0 8m3-11q7 7 0 14');
+ draw('play',playing?'M8 6v12m8-12v12':'M8 5l11 7-11 7Z');
+ $('play').setAttribute('aria-label',playing?t('Pause','暂停'):t('Play','播放'));
+}
+function setX(n){x=clip(n,0,100);scene.style.setProperty('--split',x+'%');scene.setAttribute('aria-valuenow',Math.round(x));$('labelA').hidden=x<13;$('labelB').hidden=x>87;$('labelA').style.opacity=x<13?0:1;$('labelB').style.opacity=x>87?0:1}
+function position(e){const b=scene.getBoundingClientRect();setX((e.clientX-b.left)*100/b.width)}
+scene.onpointerdown=e=>{scene.setPointerCapture(e.pointerId);position(e)};
+scene.onpointermove=e=>{if(scene.hasPointerCapture(e.pointerId))position(e)};
+scene.ondblclick=$('reset').onclick=()=>setX(50);
+function display(n){
+ i=clip(n,0,last);if(!drag)ctrl.value=i;$('clock').textContent=timestamp(i);$('frame').textContent='F'+pad(i,4)+'';
+ const a=pts.findLastIndex(t=>i>=t[0]);
+ if(a!==active){active=a;Array.from($('chapters').children).forEach((b,j)=>b.setAttribute('aria-pressed',j===a))}
+}
+function ready(){return L.readyState>=2&&R.readyState>=2&&!L.seeking&&!R.seeking}
+let message=['Loading clips…','正在载入视频…'];
+function statusText(en='',cn=''){message=[en,cn];$('msg').textContent=t(en,cn)}
+function captions(){
+ const labels=cfg.labels[document.documentElement.lang]||{};
+ const label=(key,en,cn)=>labels[key]??cfg[key]??t(en,cn);
+ document.title=$('name').textContent=label('title','Source and render','原片与渲染对比');
+ $('note').textContent=label('note','Pause to align both clips to the same frame.','暂停后两段视频会对齐到同一帧。');
+ $('labelA').textContent=isOld?t('Before','修改前'):label('leftLabel','Source','原片');
+ $('labelB').textContent=isOld?t('After','修改后'):label('rightLabel','UE5','UE5');
+ pts.forEach(([frame,name],j)=>{
+   const caption=labels.chapters?.[frame]??(cfg.autoStart&&j===0?t('Start','起点'):name);
+   $('chapters').children[j].lastChild.textContent=caption;
+ });
+ $('msg').textContent=t(...message);
+ renderButtons()
+}
+function loadState(){
+ if(!ready())return;
+ loading=false;
+ const cantSeek=[L,R].some(v=>v.seekable.length===0);
+ if(cantSeek)statusText('Open this folder locally or enable HTTP byte ranges for seeking.','请在本地打开整个目录，或使用支持分段请求的服务器。');else statusText();
+}
+function fail(){playing=false;L.pause();R.pause();renderButtons();statusText('Cannot load clips. Check H.264 support and relative file locations.','无法载入视频，请检查相对路径和浏览器的 H.264 支持。')}
+function pause(){++token;L.pause();R.pause();L.playbackRate=1;playing=false;renderButtons()}
+function seek(n){
+ pause();display(clip(Math.round(n),0,last));
+ const turn=token;
+ setTimeout(()=>{if(token===turn&&!ready()&&!L.error&&!R.error)statusText('Aligning frames…','正在同步…')},175);const t=(i+.22)/fps;
+ for(const v of [R,L]){if(v.readyState&&Math.abs(t-v.currentTime)>.0003)v.currentTime=t}
+}
+async function play(){
+ if(loading||playing)return;
+ if(i===last)seek(0);
+ const ticket=++token;playing=true;renderButtons();
+ while(!ready()&&token===ticket&&!L.error&&!R.error)await new Promise(r=>setTimeout(r,20));
+ if(token!==ticket||L.error||R.error)return;
+ try{await Promise.all([R.play(),L.play()])}
+ catch(e){if(token===ticket){pause();statusText('Press Play to try again.','点击播放重试。')}return}
+ let corrected=0;
+ function follow(t){
+  if(ticket!==token||!playing)return;
+  if(R.ended||L.ended||R.currentTime>=(last+.99)/fps){seek(last);return}
+  const delta=R.currentTime-L.currentTime;
+  if(!L.seeking&&!R.seeking){
+   if(Math.abs(delta)>.081&&t-corrected>322){corrected=t;L.currentTime=R.currentTime;L.playbackRate=1}
+   else L.playbackRate=Math.abs(delta)>.013?clip(1+delta*.95,.935,1.065):1;
+  }
+  const frame=Math.floor(R.currentTime*fps+.00001);if(frame!==i)display(frame);
+  requestAnimationFrame(follow)
+ }
+ if(token===ticket)requestAnimationFrame(follow)
+}
+function toggle(){if(playing)seek(i);else play()}
+function switchView(old){
+ if(old===isOld&&L.src)return;
+ seek(i);isOld=old;loading=true;statusText('Loading clips…','正在载入视频…');
+ $('prev').setAttribute('aria-pressed',old);$('real').setAttribute('aria-pressed',!old);
+ captions();
+ L.src=old?prev:real
+}
+for(const v of [L,R]){
+ v.addEventListener('error',fail);v.onloadedmetadata=()=>{if(i!==0)v.currentTime=(i+.22)/fps};
+ v.oncanplay=v.onseeked=v.onloadeddata=loadState;v.onended=()=>{if(playing)seek(last)}
+}
+$('play').onclick=toggle;$('real').onclick=()=>switchView(false);$('prev').onclick=()=>switchView(true);
+$('sound').onclick=()=>{R.muted=!R.muted;renderButtons()};
+$('full').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else $('screen').requestFullscreen()};
+$('back').onclick=()=>seek(i-1);$('ahead').onclick=()=>seek(i+1);
+ctrl.onpointerdown=()=>{drag=true;pause()};ctrl.oninput=()=>seek(+ctrl.value);ctrl.onchange=()=>{drag=false;seek(+ctrl.value)};ctrl.onpointerup=ctrl.onpointercancel=()=>drag=false;
+window.onkeydown=e=>{
+ if(e.ctrlKey||e.altKey||e.metaKey)return;
+ if(e.code==='Space'&&e.target.id==='language')return;
+ if(e.code==='Space'){e.preventDefault();if(!e.repeat)toggle()}
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();const dir=e.key==='ArrowLeft'?-1:1;e.shiftKey?setX(x+dir*3):seek(i+dir)}
+ if(e.key==='Home'){e.preventDefault();seek(0)}if(e.key==='End'){e.preventDefault();seek(last)}
+};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)seek(i)});
+for(const [k,name,percent] of pts){
+ const b=document.createElement('button'), t=document.createElement('span');
+ t.textContent=timestamp(k);b.append(t,document.createTextNode(name));
+ b.onclick=()=>{seek(k);setX(percent)};$('chapters').append(b);
+}
+onLanguage(captions);
+R.src=current;switchView(false);
+$('chapters').children[cfg.start].click();
+</script></body></html>

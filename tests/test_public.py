@@ -1,0 +1,109 @@
+"""Run equally against the checkout or a package with no .git directory."""
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+from zipfile import ZipFile
+import json
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from tools.public_package import clean, inputs, package
+from examples.passage.run import run
+
+
+class ReleaseTests(unittest.TestCase):
+    def test_public_demo_needs_no_dependencies_or_local_recordings(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            def cli(*options):
+                return subprocess.run([sys.executable, "-S", "-X", "utf8", ROOT/"demo.py", *options],
+                                      cwd=root, capture_output=True, encoding="utf8", timeout=30)
+            for lang in ("en", "zh-CN"):
+                result = cli("--lang", lang)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertIn("Corridor-4K.mp4", result.stdout)
+                self.assertIn(str(Path("dice")/"review.html"), result.stdout)
+                self.assertNotIn("blockout", result.stdout)
+                self.assertNotIn("apartment", result.stdout)
+            self.assertEqual(list(root.iterdir()), [])
+            dest = root/"watch"
+            result = cli("--lang", "zh-CN", "--out", dest)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            movie = "Corridor-4K.mp4"
+            self.assertEqual((dest/movie).stat().st_size, (ROOT/"examples"/"corridor"/movie).stat().st_size)
+            page = (dest/"dice"/"review.html").read_text(encoding="utf8")
+            self.assertIn("const initialLanguage='zh-CN';", page)
+            for image in ("reference.jpg", "match.png", "side.png"):
+                self.assertTrue((dest/"dice"/image).is_file())
+            self.assertNotEqual(cli("--out", dest).returncode, 0)
+            self.assertFalse((dest/"blockout").exists())
+
+    def test_both_homepages_offer_the_same_release(self):
+        version = (ROOT/"VERSION").read_text(encoding="utf8").strip()
+        movie = "examples/corridor/Corridor-4K.mp4"
+        for name in ("README.md", "README.zh-CN.md"):
+            doc = (ROOT/name).read_text(encoding="utf8")
+            self.assertIn(f"({movie})", doc)
+            self.assertIn("(examples/dice/review.html)", doc)
+            self.assertNotIn("/blockout/review.html", doc)
+            if "-" not in version:
+                self.assertIn(f"[v{version}](CHANGELOG.md)", doc)
+                self.assertIn(f"/releases/download/v{version}/video-to-ue5-open-v{version}.zip)", doc)
+                self.assertIn(f"/releases/download/v{version}/Corridor-4K.mp4)", doc)
+
+    def test_private_material_blocked(self):
+        for name in ('examples/apartment/source.mp4','examples/corridor/Corridor-4K.mp4',
+                     'examples/corridor/comparison.jpg','examples/corridor/extra.mp4','walk.webm','samples/scan.blend',
+                     'examples/apartment/review.html','examples/dice/match.png','../outside.txt'):
+            with self.subTest(name=name), self.assertRaises(ValueError):
+                clean(name,b'wrong')
+        with self.assertRaises(ValueError):
+            clean('docs/test.md',b'X:/Us'+b'ers/person/private/clip')
+
+        with self.assertRaises(ValueError):
+            clean('docs/test.html',b'data:image/jpeg;base64,'+b'YWJj')
+
+    def test_package_is_reproducible(self):
+        data = inputs()
+        with tempfile.TemporaryDirectory() as tmp:
+            a,b = (Path(tmp)/(p+'.zip') for p in ('one','two'))
+            package(data,a)
+            package(data,b)
+            self.assertEqual(a.read_bytes(),b.read_bytes())
+            with self.assertRaises(ValueError):
+                package(data,a)
+            with ZipFile(a) as z:
+                self.assertEqual(len(z.namelist()),len(data))
+                self.assertIn('video-to-ue5-open/examples/corridor/source.json',z.namelist())
+                videos = [k for k in z.namelist() if k.endswith(('.mp4','.gif','.webm','.mov'))]
+                self.assertEqual(videos, ['video-to-ue5-open/examples/corridor/Corridor-4K.mp4'])
+                self.assertIn('video-to-ue5-open/examples/corridor/comparison.jpg', z.namelist())
+
+
+@unittest.skipUnless(os.getenv('BLENDER'), 'Set BLENDER to test the reopened scene')
+class Readback(unittest.TestCase):
+    def test_physical_wall_shift_and_closed_portal(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            run(root/'run')
+            scene = root/'run/blockout/scene.json'
+            out = root/'built'
+            def invoke(*args):
+                return subprocess.run([str(a) for a in args], capture_output=True, timeout=90)
+            result = invoke(sys.executable, ROOT/'scripts/build_scene.py', scene,
+                            '--out', out, '--blender', os.environ['BLENDER'])
+            self.assertEqual(result.returncode,0,result.stderr[-1000:])
+            self.assertTrue(json.loads((out/'geometry.json').read_text())['ok'])
+            # Modify only the in-memory mesh after file load. Both name and frame count stay valid.
+            argv = [os.environ['BLENDER'],'-b','--factory-startup','--disable-autoexec',out/'scene.blend',
+                    '--python-exit-code','1','--python-expr',
+                    "import bpy; bpy.data.objects['Partition_3'].location.x += 0.4; bpy.context.view_layer.update()",
+                    '--python', ROOT/'scripts/blockout_readback.py','--',scene,'--out',root/'changed.json']
+            changed = invoke(*argv)
+            self.assertNotEqual(changed.returncode,0)
+            report = json.loads((root/'changed.json').read_text())
+            self.assertEqual(report['changes'][0]['name'],'Partition_3')
+            self.assertTrue(report['openings'][0]['obstructions'])

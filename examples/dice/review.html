@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Detail comparison</title>
+<style>
+:root{--ink:#17242b;--muted:#56676d;--line:#cbd2cf;--accent:#096253}
+*{box-sizing:border-box}
+body{background:#f5f6f3;color:var(--ink);margin:0 auto;max-width:2300px;padding:clamp(14px,2.6vw,52px);font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif}
+header,nav,.tools,figcaption{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,figcaption{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:18px}
+h1{font-size:clamp(23px,2.8vw,36px);letter-spacing:-.03em;font-weight:590;line-height:1.3;margin:4px 0 0}
+.brand{font-size:11px;font-weight:750;color:var(--accent);letter-spacing:.16em}
+nav{margin:18px 0;gap:7px}
+input{accent-color:var(--accent);width:min(25vw,185px);margin:0}
+output{width:50px;font:14px ui-monospace,monospace}
+button{font:inherit;font-size:14px;background:transparent;color:inherit;border:1px solid #acb9b6;padding:6px 13px;cursor:pointer;border-radius:7px}
+button:hover{border-color:var(--accent);background:#e2efeb}
+button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:white}
+button:focus-visible,.frame:focus-visible{outline:3px solid #b86e1b;outline-offset:2px}
+main{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:clamp(10px,1.5vw,25px)}
+figure{margin:0;min-width:0}
+figcaption{margin-top:8px;color:var(--muted);overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+a{font-weight:600;color:var(--accent);text-underline-offset:4px}
+.frame{isolation:isolate;position:relative;overflow:hidden;background:#e1e7e3;user-select:none;cursor:zoom-in;border-radius:4px}
+.frame img{position:absolute;max-width:none;pointer-events:none;image-orientation:from-image}
+.zoom .frame{touch-action:none;cursor:grab}
+.zoom .frame:active{cursor:grabbing}
+p{border-top:1px solid var(--line);color:var(--muted);margin:20px 0 0;padding-top:14px;font-size:14px}
+@media(max-width:780px){main{grid-template-columns:1fr}.tools{gap:8px;font-size:14px}button{padding:5px 9px}header{padding-bottom:12px}nav{margin:12px 0}}
+</style>
+</head>
+<body>
+<header><div><div class="brand">VIDEO TO UE5 OPEN &nbsp; / &nbsp; STILL</div><h1></h1></div>
+<div class="tools"><label for="zoom"></label><input id="zoom" type="range" min="1" max="8" step=".05" value="1"><output for="zoom"></output><button id="reset" type="button"></button><button id="language" type="button"></button></div></header>
+<nav></nav><main></main>
+<p></p>
+<script type="application/json" id="data">{"views": [{"name": "Photo", "url": "reference.jpg", "size": [5413, 3609], "box": [0, 0, 5413, 3609], "zh": "实拍"}, {"name": "Cycles", "url": "match.png", "size": [2400, 1600], "box": [0, 0, 2400, 1600], "zh": "Cycles 重建"}], "regions": [{"name": "", "box": [0, 0, 1, 1]}, {"name": "Rims", "box": [0.634, 0.06, 0.29, 0.26], "zh": "圆角"}, {"name": "Pips", "box": [0.358, 0.125, 0.228, 0.258], "zh": "凹点"}, {"name": "Support", "box": [0.273, 0.312, 0.352, 0.178], "zh": "支撑"}, {"name": "Refraction", "box": [0.403, 0.447, 0.281, 0.372], "zh": "折射"}, {"name": "Shadows", "box": [0.115, 0.685, 0.833, 0.265], "zh": "投影"}], "aspect": 1.4998614574674425}</script>
+<script>
+'use strict'
+// Inlined by the page generator. No server, translation service or browser storage required.
+const initialLanguage='auto';
+let zh=initialLanguage==='auto' ? /^zh(?:-|$)/i.test(navigator.language) : initialLanguage==='zh-CN';
+const t=(en,cn)=>zh ? cn : en;
+function onLanguage(render){
+  const toggle=document.getElementById('language');
+  const fields=[];
+  for(const attr of ['text','title','aria-label','alt']){
+    const key='data-zh-'+attr;
+    for(const el of document.querySelectorAll('['+key+']')){
+      const english=attr==='text'?el.textContent:el.getAttribute(attr);
+      fields.push(()=>{const value=t(english,el.getAttribute(key));
+        if(attr==='text')el.textContent=value;else el.setAttribute(attr,value);
+      });
+    }
+  }
+  function apply(){
+    document.documentElement.lang=t('en','zh-CN');
+    toggle.textContent=t('中文','English');
+    toggle.lang=t('zh-CN','en');
+    toggle.title=t('Switch to Chinese','切换到英文');
+    fields.forEach(update=>update());
+    render();
+  }
+  toggle.onclick=()=>{zh=!zh;apply()};
+  apply();
+}
+
+const q = selector => document.querySelector(selector)
+const {views,regions,aspect}=JSON.parse(q('#data').textContent)
+const main=q('main'), zoom=q('#zoom')
+const el=(tag,parent,text)=>{
+  const node=document.createElement(tag)
+  parent.append(node)
+  if(text!==undefined)node.textContent=text
+  return node
+}
+main.style.setProperty('--cols',Math.min(views.length,3))
+let idx=0,z=1,x=.5,y=.5,drag=null
+const buttons=regions.map((r,i)=>{
+  const b=el('button',q('nav'),r.name)
+  b.onclick=()=>reset(i)
+  return b
+})
+const panes=views.map(v=>{
+  const fig=el('figure',main),frame=el('div',fig),im=el('img',frame),cap=el('figcaption',fig)
+  frame.className='frame'
+  frame.tabIndex=0
+  frame.setAttribute('role','group')
+  frame.setAttribute('aria-label',v.name)
+  const link=el('a',cap,v.name+' ↗')
+  link.href=v.url
+  link.target='_blank'
+  link.rel='noopener'
+  const size=el('small',cap,v.size.join(' × '))
+  im.onerror=()=>size.textContent=zh?'请检查原图路径':'Image missing'
+  im.alt=v.name
+  im.src=v.url
+  frame.onpointerdown=e=>{
+    if(!e.isPrimary||e.button!==0)return
+    drag={frame,x,y,u:e.clientX,v:e.clientY}
+    frame.setPointerCapture(e.pointerId)
+  }
+  frame.onpointermove=e=>{
+    if(!drag||drag.frame!==frame||!frame.hasPointerCapture(e.pointerId))return
+    x=drag.x-(e.clientX-drag.u)/frame.clientWidth/z
+    y=drag.y-(e.clientY-drag.v)/frame.clientHeight/z
+    draw()
+  }
+  frame.onpointerup=e=>{
+    if(!drag||drag.frame!==frame||!e.isPrimary)return
+    const d=drag
+    drag=null
+    if(Math.hypot(e.clientX-d.u,e.clientY-d.v)>4)return
+    if(z>1)return reset(idx)
+    const r=frame.getBoundingClientRect()
+    x=(d.u-r.left)/r.width
+    y=(d.v-r.top)/r.height
+    z=2
+    draw()
+  }
+  frame.onpointercancel=()=>drag=null
+  frame.onkeydown=e=>{
+    if(!['Enter','Escape','ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return
+    e.preventDefault()
+    if(e.key==='Escape'||(e.key==='Enter'&&z>1))return reset(idx)
+    if(e.key==='Enter')z=2
+    x+=.1/z*((e.key==='ArrowRight')-(e.key==='ArrowLeft'))
+    y+=.1/z*((e.key==='ArrowDown')-(e.key==='ArrowUp'))
+    draw()
+  }
+  return {frame,im,link,size}
+})
+function reset(i){idx=i;drag=null;x=y=.5;z=1;draw()}
+function draw(){
+  const [rx,ry,rw,rh]=regions[idx].box
+  const limit=v=>Math.max(.5/z,Math.min(1-.5/z,v))
+  x=limit(x)
+  y=limit(y)
+  main.classList.toggle('zoom',z>1)
+  buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(idx===i)))
+  zoom.value=z
+  q('output').value=Number(z.toFixed(2))+'×'
+  panes.forEach(({frame,im},i)=>{
+    const [l,t,w,h]=views[i].box, [iw,ih]=views[i].size
+    const u=l+w*(rx+rw*(x-.5/z)),v=t+h*(ry+rh*(y-.5/z))
+    frame.style.aspectRatio=aspect*rw/rh
+    im.style.width=(100*iw*z/(w*rw))+'%'
+    im.style.left=(-100*u*z/(w*rw))+'%'
+    im.style.top=(-100*v*z/(h*rh))+'%'
+  })
+}
+function language(){
+  document.title=q('h1').textContent=zh?'近景对照':'Detail comparison'
+  q('label').textContent=zh?'同步放大':'Linked zoom'
+  q('#reset').textContent=zh?'复位':'Reset'
+  q('nav').setAttribute('aria-label',zh?'取景区域':'Regions')
+  panes.forEach(({frame,im,link,size},i)=>{
+    const v=views[i], name=t(v.name,v.zh??v.name)
+    frame.setAttribute('aria-label',name)
+    link.textContent=name+' ↗'
+    im.alt=name
+    if(im.complete&&!im.naturalWidth)size.textContent=t('Image missing','请检查原图路径')
+  })
+  regions.forEach((r,i)=>buttons[i].textContent=t(r.name,r.zh??r.name))
+  buttons[0].textContent=zh?'全幅':'Full view'
+  q('p').textContent=zh?'点击同一位置同步放大，拖动查看局部。聚焦画面后按回车放大，方向键平移。点图名打开原图。':'Click a detail to zoom both views. Drag to pan, or focus a view and use Enter and the arrow keys. Open an original by clicking its name.'
+}
+zoom.oninput=()=>{z=Number(zoom.value);draw()}
+q('#reset').onclick=()=>reset(idx)
+onLanguage(language)
+reset(0)
+</script>
+</body>
+</html>

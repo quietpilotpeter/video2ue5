@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-zh-text="光照校准实测">Lighting calibration</title>
+<style>
+:root{color-scheme:dark;--bg:#101619;--panel:#182125;--muted:#a2b3bc;--fg:#f0f6f6;--hot:#ffb880;--good:#8be1c4;--line:#344047}
+*{box-sizing:border-box}body{margin:0 auto;max-width:1580px;background:var(--bg);color:var(--fg);font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;padding:26px clamp(16px,3.7vw,64px) 42px}
+header,.bar,.stats,.views,nav,.options,.steps{display:flex;align-items:center;gap:12px}header,.bar{justify-content:space-between;flex-wrap:wrap}header{border-bottom:1px solid var(--line);padding-bottom:17px}
+h1,h2,p{margin:0}h1{font-size:clamp(23px,2.25vw,34px);letter-spacing:.04em}h2{font-size:17px}small,p,.note{color:var(--muted)}small{font-size:13px}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:7px 14px}button:hover{border-color:var(--good)}
+button[aria-pressed=true]{background:#dcf4eb;color:#112a26;border-color:transparent;font-weight:650}.stats{padding:18px 0;gap:1px;align-items:stretch}
+.stat{flex:1;padding:2px 18px;border-left:1px solid var(--line)}.stat:first-child{padding-left:0;border:0}.stat b{display:block;font-weight:550;font-size:clamp(18px,1.72vw,26px);line-height:1.4;white-space:nowrap}
+.good{color:var(--good)}.warn{color:var(--hot)}.bar{margin:7px 0 11px}.bar button{padding:4px 10px;font-size:13px}
+.views{align-items:flex-start;gap:16px}.view{position:relative;min-width:0;flex:1;overflow:hidden;border-radius:10px;background:#263238}
+img{width:100%;display:block}#b,.heat,.marks,#range{position:absolute;inset:0;width:100%;height:100%;margin:0}.tag{position:absolute;top:12px;left:12px;background:#0b1014de;border-radius:5px;padding:3px 9px;font-size:13px;pointer-events:none}
+.right{right:12px;left:auto}#rule{position:absolute;height:100%;width:2px;background:white;top:0;left:50%;pointer-events:none;box-shadow:0 0 3px #102323}
+#rule:after{content:'‹  ›';white-space:pre;position:absolute;top:50%;transform:translate(-50%,-50%);font:bold 19px/32px system-ui;color:#17332c;text-align:center;width:32px;height:32px;border-radius:50%;background:white}
+#range{opacity:0;cursor:ew-resize}#pair:focus-within{outline:2px solid var(--good)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:9px;margin-top:15px}.steps button{text-align:left;padding:8px 13px;font-size:14px;min-width:0}
+.steps span{display:block;white-space:nowrap}.steps button[aria-pressed=true]{background:var(--panel);box-shadow:inset 0 0 0 2px #cbf3e8;color:white}
+.heat{display:grid;pointer-events:none}.heat i{border:1px solid #1112}.methods{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:20px}
+article{padding-top:13px;border-top:1px solid var(--line)}article p{margin-top:6px;font-size:14px}nav,.options{flex-wrap:wrap;gap:6px}.note{font-size:13px;margin:11px 0}strong{font-weight:600}
+.dot{position:absolute;width:19px;height:19px;border:2px solid;transform:translate(-50%,-50%);border-radius:50%;box-shadow:0 0 2px #000, inset 0 0 2px #000}.dot+ .dot{border-radius:2px}
+@media(max-width:850px){body{padding-top:14px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat,.stat:first-child{padding-left:6px;border-left:1px solid var(--line)}.views{flex-direction:column;gap:9px}.view{width:100%}.methods{grid-template-columns:1fr}.steps{grid-template-columns:repeat(3,1fr)}.steps button{font-size:12px;padding:7px}.tag{font-size:12px;top:6px}.options{gap:6px}}
+#language{color:var(--mint,var(--good));min-width:82px}header h1{overflow-wrap:anywhere}
+</style></head>
+<body>
+<header><h1 data-zh-text="光照校准实测">Lighting calibration</h1><nav id="scenes" aria-label="Scenes" data-zh-aria-label="场景"></nav><button id="language" type="button"></button></header>
+<section id="stats" class="stats"></section>
+<div class="bar"><h2 id="current"></h2><div class="options">
+<button id="heat" aria-pressed="false" data-zh-text="亮度误差图">Luma error</button><button id="mark" aria-pressed="false" data-zh-text="光源定位">Light positions</button>
+<button id="swap" aria-pressed="false" data-zh-text="实拍与校准后">Compare with footage</button></div></div>
+<div class="views">
+<div class="view"><img id="ref" alt="Video frame" data-zh-alt="原视频参考帧"><div id="dots" class="marks"></div><span class="tag" data-zh-text=t('Footage',t('Footage','实拍'))>Footage</span></div>
+<div id="pair" class="view"><img id="a" alt="Before" data-zh-alt="校准前"><img id="b" alt="After" data-zh-alt="校准后"><div id="ha" class="heat"></div><div id="hb" class="heat"></div>
+<span id="al" class="tag" data-zh-text=t('UE before',t('UE before','UE 校准前'))>UE before</span><span class="tag right" data-zh-text="UE 校准后">UE after</span><div id="rule"></div><input type="range" min="0" max="1000" value="500" id="range" aria-label="Drag to compare" data-zh-aria-label="滑动比较"></div>
+</div>
+<div id="help" class="note"></div><nav id="frames" class="steps" aria-label="Held-out frames" data-zh-aria-label="留出帧"></nav>
+<div class="methods"><article><h2 data-zh-text="光源估计">Estimated light sources</h2><p id="lights"></p><p id="angles"></p></article>
+<article><h2 data-zh-text="留出机位检验">Held-out views</h2><p id="detail"></p><p id="warn"></p></article></div>
+<p class="note" id="desc"></p>
+<script id="data" type="application/json">__SCENE_DATA__</script>
+<script>
+/*LANGUAGE*/
+const data=JSON.parse(document.getElementById('data').textContent), $=id=>document.getElementById(id),num=a=>a==null?'—':a.toFixed(2)
+const frameName=id=>t('Frame '+id,'第 '+id+' 帧');
+let si=0,fi=0,d,g,heat=false,mark=false,swap=false;
+const color=x=>x>0.01?'good':x<-.01?'warn':'';
+function button(parent,pressed,click){const b=document.createElement('button');b.setAttribute('aria-pressed',pressed);b.onclick=click;$(parent).appendChild(b);return b}
+function split(){let x=$('range').value/10; $('rule').style.left=x+'%';$('b').style.clipPath=$('hb').style.clipPath='inset(0 0 0 '+x+'%)';$('ha').style.clipPath='inset(0 '+(100-x)+'% 0 0)'}
+function show(){
+ d=data[si];g=d.frames[fi];let change=d.improvement_pct,first=d.before,second=d.after,s=d.loc;
+ $('scenes').replaceChildren();data.forEach((e,i)=>button('scenes',i===si,()=>{si=i;fi=0;show()}).textContent=e.name)
+ $('stats').replaceChildren();
+ let format=v=>num(first[v])+' → '+num(second[v]);
+ for(let [label,value,style] of [[t('Tile luma MAE','分区亮度平均绝对误差'),format('tile_y_mae'),''],[t('Mean error change','平均误差变化'),change==null?'—':(change>0?t('Down ','下降 '):t('Up ','上升 '))+Math.abs(change).toFixed(2)+'%',color(change)],
+ [t('Improved views','改善的留出机位'),d.improved_frames+' / '+d.frames.length,''],[t('Chroma error · Lab a*, b*','色度误差 · Lab 的 a、b 分量'),format('chroma_ab'),color(first.chroma_ab-second.chroma_ab)]]){
+  let card=document.createElement('div');card.className='stat';card.innerHTML='<small>'+label+'</small><b class="'+style+'">'+value+'</b>';$('stats').appendChild(card)
+ }
+ $('current').textContent=frameName(g.id)+'　'+num(g.before.tile_y_mae)+' → '+num(g.after.tile_y_mae)
+ $('ref').src=g.real;$('a').src=swap?g.real:g.ue;$('b').src=g.corrected;$('al').textContent=swap?t('Footage','实拍'):t('UE before','UE 校准前')
+ $('frames').replaceChildren();d.frames.forEach((r,i)=>{
+  let b=button('frames',fi===i,()=>{fi=i;show()});let diff=r.before.tile_y_mae-r.after.tile_y_mae;
+  b.innerHTML='<small>'+frameName(r.id)+'</small><span class="'+color(diff)+'">'+num(r.before.tile_y_mae)+' → '+num(r.after.tile_y_mae)+'</span>'})
+ let info=t('Drag the divider on the right. Use the arrow keys to change views. Green means less error, orange means more.','拖动右图分界线对比，按左右方向键切换机位。绿色表示亮度误差下降，橙色表示上升。');
+ for (let [id,key] of [['ha','before'],['hb','after']]){
+  const e=$(id);e.replaceChildren();e.style.gridTemplateColumns='repeat('+d.grid[0]+',1fr)';
+  if(!heat||(id==='ha'&&swap))continue
+  let vals=Array(d.grid[0]*d.grid[1]).fill(null);g.tiles.forEach((v,i)=>vals[v]=g[key].signed_y[i])
+  vals.forEach(v=>{let a=document.createElement('i');if(v!=null)a.style.background='rgba('+(v>0?'247,111,39':'45,155,251')+','+Math.min(.86,Math.abs(v)/63)+')';e.appendChild(a)})
+ }
+ if(heat)info=t('Orange means UE is brighter than the source, blue means darker. Deeper colours indicate larger errors.','误差图中，橙色代表 UE 亮于实拍，蓝色代表偏暗。颜色越深，差异越大。')
+ $('dots').replaceChildren();let marks=s.test?s.test.rows.filter(r=>r.id===g.id):[]
+ if(mark){
+  info+=marks.length?t(' White circles mark observations and red outlines show projections.','　实拍图中白圈是标注中心，红框是反推位置。'):t(' No independent light marks on this frame.','　此帧没有独立的光源标注。')
+  for(let a of marks)for(let key of ['observed_uv','projected_uv']){
+   let elem=document.createElement('span');elem.className='dot';elem.style.color=key==='observed_uv'?'white':'#ff473a';
+   elem.style.left=100*a[key][0]/g.size[0]+'%';elem.style.top=100*a[key][1]/g.size[1]+'%';$('dots').appendChild(elem)
+  }
+ }
+ $('help').textContent=info
+ let labels={candidate:t('Pending review','待核对'),ambiguous:t('Ambiguous','有歧义'),limited_motion:t('Limited motion','运动不足'),insufficient_evidence:t('Insufficient evidence','证据不足')}
+ const status=labels[s.status]||'';
+ const light=s.main;
+ const centres=s.test;
+ if(!light)$('lights').textContent=t('No reliable light location.','本组没有可靠光源定位。');
+ else if(s.mode==='ceiling')$('lights').textContent=t(
+   `Estimated ${s.count} groups at the specified height. Strips may split or overlap. ${status}`,
+   `按已知灯面高度估计 ${s.count} 组发光区域。灯带可能分段或重叠，数量仅供校对。${status}`);
+ else $('lights').textContent=t(
+   `Estimated from ${light.views} frames. Azimuth ${num(light.azimuth_deg)}°, elevation ${num(light.elevation_deg)}°. ${status}`,
+   `主候选由 ${light.views} 帧估计。场景方位角 ${num(light.azimuth_deg)}°，仰角 ${num(light.elevation_deg)}°。${status}`);
+ $('angles').textContent=centres?t(
+   `Across ${centres.rows.length} independent marks the median errors are ${num(centres.median_px)} px and ${num(centres.median_deg)}°. Glare or occlusion can shift the apparent centre.`,
+   `另取 ${centres.rows.length} 处中心标注，投影偏差中位数 ${num(centres.median_px)} 像素，夹角偏差中位数 ${num(centres.median_deg)}°。发光区域中心会受遮挡与眩光影响。`)
+   :t('No independent light marks.','未提供独立中心标注。');
+ const names=t({key:'Key',sky:'Sky',room:'Lounge',office:'Office',fill:'Fill'},
+               {key:'直射光',sky:'天光',room:'休息区',office:'办公区',fill:'补光'});
+ const sep=t(', ','、');
+ const gains=Object.entries(d.changes_ev).map(([k,v])=>(names[k]||k)+' ×'+num(2**v)).join(sep);
+ $('detail').textContent=t(
+   `Fit on ${d.fit_ids.length} frames and checked on ${d.test_ids.length} separate frames. Light multipliers · ${gains}`,
+   `用 ${d.fit_ids.length} 帧拟合，另取 ${d.test_ids.length} 帧复测。灯光强度倍率为 ${gains}。`);
+ const bias=format('frame_y_bias_abs'), worse=d.worse_frames.join(sep);
+ $('warn').textContent=t(`Absolute mean frame bias ${bias}.`,`整帧平均明暗偏差的绝对值为 ${bias}。`)
+   +(worse?t(` Tile error increased on frames ${worse}.`,`第 ${worse} 帧的分区亮度误差上升。`):'')
+   +(second.chroma_ab>first.chroma_ab?t(' Check the increased chroma error.','色度误差上升，仍需复核。'):'');
+ const dims=g.size.join(' × '), grid=d.grid.join(' × ');
+ $('desc').textContent=t(
+   `Measured on the ${dims} originals with a ${grid} grid. We compare tile means on a 0–255 luma scale and weight frames equally. Materials, misalignment and occlusion can affect scores. Previews are JPEGs.`,
+   `以 ${dims} 原始试渲帧计算，分成 ${grid} 格，比较每格 0–255 亮度均值，再按帧等权平均。材质、几何错位和动态遮挡也会影响结果。网页预览经过 JPEG 压缩。`)
+ ;['heat','mark','swap'].forEach((k,i)=>$(k).setAttribute('aria-pressed',[heat,mark,swap][i]));split()
+}
+$('range').oninput=split;$('mark').onclick=()=>{mark=!mark;show()};$('heat').onclick=()=>{heat=!heat;show()};$('swap').onclick=()=>{swap=!swap;show()};
+window.onkeydown=e=>{if(e.target===$('range'))return;if(['ArrowLeft','ArrowRight'].includes(e.key)){fi=(fi+(e.key==='ArrowLeft'?-1:1)+d.frames.length)%d.frames.length;show()}};
+onLanguage(show)
+</script></body></html>

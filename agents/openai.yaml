@@ -1,0 +1,4 @@
+interface:
+  display_name: "Video to UE5 Open"
+  short_description: "Editable 3D with multi-view checks · 三维重建与多视角结构复核"
+  default_prompt: "Use $video-to-ue5-open to match my reference in editable 3D and check the result from the original view."

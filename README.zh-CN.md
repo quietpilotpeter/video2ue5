@@ -1,0 +1,65 @@
+# Video to UE5 Open
+
+[English](README.md) · **简体中文** · [v1.0.0](CHANGELOG.md) · [交给 Agent](#交给-agent)
+
+用单张照片、多视角照片或视频还原可编辑的 Blender 和 UE5 物件或场景。工具负责解算相机、检查几何和生成对比，模型细节与布光由制作者或 Agent 完成。
+
+**[下载技能和示例](https://github.com/quietpilotpeter/video-to-ue5-open/releases/download/v1.0.0/video-to-ue5-open-v1.0.0.zip)** · [4K 对比视频 MP4](https://github.com/quietpilotpeter/video-to-ue5-open/releases/download/v1.0.0/Corridor-4K.mp4) · [透明骰子近景](examples/dice/README.zh-CN.md)
+
+[![走廊入口与出口的实拍和 UE5 对照，点击播放完整 4K 视频](examples/corridor/comparison.jpg)](examples/corridor/Corridor-4K.mp4)
+
+每组左侧为实拍，右侧为 UE5。全片约 16 秒。[播放随包 MP4](examples/corridor/Corridor-4K.mp4) · [制作过程和素材来源](examples/corridor/README.zh-CN.md)
+
+| [实拍原图 · CC0](examples/dice/README.zh-CN.md#来源与许可) | [Blender Cycles 重建](examples/dice/match.png) |
+| --- | --- |
+| ![透明骰子实拍](examples/dice/reference.jpg) | ![三维模型同机位渲染](examples/dice/match.png) |
+
+## 选一条最短路径
+
+| 任务 | 从这里开始 |
+| --- | --- |
+| 只检查或对比已有结果 | [审片](references/first-pass.md#独立盲审) · [合成对比](references/comparison.md) |
+| 单图还原 | [近景](references/close-up.md) · [材质细节](references/micro-materials.md) |
+| 相机与白模 | [实拍流程](docs/workflow.zh-CN.md) · [结构复核](docs/structure.zh-CN.md) · [运动中的结构](docs/alignment.zh-CN.md) |
+| 完整场景 | [首轮制作](references/first-pass.md) · [编辑器](docs/editors.zh-CN.md) · [网格与材质](docs/mesh-workflow.zh-CN.md) |
+| 特定内容 | [印刷图文](docs/prints.zh-CN.md) · [动态屏幕](docs/screens.zh-CN.md) · [运动物体](docs/moving-shots.zh-CN.md) |
+| 最终出片 | [Lumen 与 MRQ](docs/mrq.zh-CN.md) · [成片检查](docs/final-review.zh-CN.md) · [实测范围](docs/validation.zh-CN.md) |
+
+贴图可直接复用、局部采样或自行生成。屏幕和印刷图文优先取自清晰原片，保留其中的人或动物。现场的人和动物不建模。
+
+## 第一次使用
+
+解压后直接播放 [4K 对比片](examples/corridor/Corridor-4K.mp4) 或打开[骰子近景](examples/dice/review.html)。观看无需安装依赖。如果已有 Python，执行 `python demo.py --lang zh-CN` 即可看到两个文件的本机路径。
+
+要复算近景和核验视频，在仓库根目录使用 64 位 Python 3.13。
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe tools/doctor.py
+.\.venv\Scripts\python.exe examples/dice/run.py --out runs/photo --lang zh-CN
+.\.venv\Scripts\python.exe scripts/footage.py check examples/corridor/Corridor-4K.mp4 --fps 30 --size 2160 3840 --frames 488
+```
+
+- [近景 · 透明骰子](examples/dice/README.zh-CN.md)　用 46 个标注点拟合相机和六枚骰子的摆位。打开 `runs/photo/review.html` 对照原图和随包提供的渲染图。
+- [视频 · 实拍走廊](examples/corridor/Corridor-4K.mp4)　最后一条命令解码检查全部 488 帧、画幅和时间戳。镜头解算、建模与正式渲染见[制作说明](examples/corridor/README.zh-CN.md)。
+
+macOS 或 Linux 用 `python3 -m venv .venv` 和 `source .venv/bin/activate`，后续命令把解释器改成 `python`。Windows 可用 `.\.venv\Scripts\Activate.ps1` 激活环境。再次运行时换个新输出目录。
+
+## 用自己的视频
+
+带平移的连续镜头适合定位。按[相机流程](docs/workflow.zh-CN.md#相机解算)检查变焦、分段和缺帧。独立解算的分段可能属于不同坐标系。先用[留出视角](docs/structure.zh-CN.md)核对开口、遮挡和支撑，再从代表区域扩展到完整场景。已有工程请先确认[插件与写入位置](docs/editors.zh-CN.md#已有工程)。
+
+## 交给 Agent
+
+中英文共用 `video-to-ue5-open`。明确指定语言时优先按指定语言交付，其他时候跟随提问语言。网页默认跟随浏览器，生成时也可选 `--lang zh-CN` 或 `--lang en`。[查看语言规则](docs/languages.zh-CN.md)。
+
+保留目录名 `video-to-ue5-open`，让 Agent 读取仓库里的 [SKILL.md](SKILL.md)。也可将干净的完整仓库复制到独立的同名空技能目录。不要将环境和测试输出一起安装。
+
+> 用 $video-to-ue5-open 检查这段视频，找出变焦和适合解算的范围。先给我相机覆盖和缺帧情况，选三个机位留出验收。在独立目录搭白模，核对各转角的净宽与前后遮挡，保留首轮结果。
+
+局部修改只复核受影响的区域。交付影片前按[验收方法](references/acceptance.md)检查原帧和成片。可玩性、导航、碰撞和性能需要单独验证。
+
+## 许可
+
+代码、文档和自行渲染的骰子图采用 [MIT](LICENSE)。[公寓录像和衍生媒体](examples/apartment/README.zh-CN.md#素材使用)单独保留权利，转发前需确认授权。[骰子参考照片](examples/dice/README.zh-CN.md#来源与许可)采用 CC0 1.0。[走廊原片](examples/corridor/README.zh-CN.md)由 Angoca 以 CC0 1.0 发布。成片含原片片段与 UE5 渲染。原素材的许可不额外授予路人肖像、标识或画面中第三方作品的权利。外部依赖、编辑器、字体和用户素材遵循各自的许可。
