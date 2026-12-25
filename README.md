@@ -78,7 +78,7 @@ On macOS or Linux use `python3 -m venv .venv` and `source .venv/bin/activate`, t
 
 Extract the skill ZIP or run `git clone https://github.com/quietpilotpeter/video2ue5.git`. Ask Codex to read [SKILL.md](SKILL.md) in the `video2ue5` directory, or copy that directory into your skills folder. Leave out virtual environments and generated files.
 
-> Use $video2ue5 to inspect my clip. Identify lens changes and select a stable segment. Solve its cameras, report gaps, and reserve three views. Build a blockout in a fresh folder and check widths and occlusion at each turn. Preserve the first pass.
+> Use $video2ue5 to turn this footage into a complete, editable UE5 scene. Match the materials, lighting, and camera movement. Export a synced 4K comparison video with the original footage on the left and the UE5 render on the right.
 
 Use English or Simplified Chinese with the same skill. Explicit language requests take priority. HTML pages follow the browser unless you pass `--lang en` or `--lang zh-CN`. Switch at any time with the language button. [Advanced guide](docs/field-guide.md) · [Language options](docs/languages.md)
 

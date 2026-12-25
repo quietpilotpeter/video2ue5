@@ -84,7 +84,7 @@ macOS 或 Linux 用 `python3 -m venv .venv` 和 `source .venv/bin/activate`，�
 
 解压技能包或运行 `git clone https://github.com/quietpilotpeter/video2ue5.git`。让 Codex 读取 `video2ue5` 目录里的 [SKILL.md](SKILL.md)，也可以将整个目录复制到技能安装位置。不要复制虚拟环境和生成的文件。
 
-> 用 $video2ue5 检查这段视频，找出变焦和适合解算的范围。先给我相机覆盖和缺帧情况，选三个机位留出验收。在独立目录搭白模，核对各转角的净宽与前后遮挡，保留首轮结果。
+> 用 $video2ue5 把这段实拍视频还原成一个完整、可编辑的 UE5 场景，材质、光照和运镜尽量跟原片一致。最后导出一条 4K 对比视频，左边放实拍，右边放 UE5 渲染，两边同步播放。
 
 局部修改只复核受影响的区域。交付影片前按[验收方法](references/acceptance.md)检查原帧和成片。可玩性、导航、碰撞和性能需要单独验证。
 
