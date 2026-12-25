@@ -18,8 +18,10 @@ MEDIA = {
     'examples/corridor/comparison.jpg': 'e55385fe1e9124fa8c512026aef19ca9c5b24fc332892fd2701610b71336729b',
     'examples/corridor/preview.webp': '31ac44f156a2de4cef2598c2484d5d8d04cbd1e81222630b51a2b05ee7453cb9',
     'examples/dice/reference.jpg': '5d47cfe2e9f72eb69d7daa904fdaa7ef6a255feba0b178af0a2b311105559052',
-    'examples/dice/match.png': 'e46370a8d127eeb05b3db293eb5326b60aa3a761a33457dcc95687df923a868c',
-    'examples/dice/side.png': 'b67dd336cf095323fb557060598fdae2947ed797563cb175f0394937100bf535',
+    'examples/dice/match.png': 'c2b8351007ebed5c192c44c36ff3d263e0f415e74925f8186385fd0dd6bfe1a5',
+    'examples/dice/match-preview.webp': '6cec2076ef4d49feb3c6f20b4a0b628d2c0889debac47a6bfb4115db8e42109d',
+    'examples/dice/reference-preview.webp': '29b31a913898dc09825406477f700ea09ad1202525a1a0dde36587d5ff6354ee',
+    'examples/dice/side.png': '9950feabdca89c9bbec88f3225d6f84ff5c594052d113b15ab0642e4ee8309ef',
 }
 TEXT = {'.txt','.html','.js','.md','.py','.yaml','.yml','.json'}
 BLOCK = re.compile(r'(?i)(?<![a-z])(?:[a-z]:[\\/](?:users|documents|work|codex|projects)[\\/]|/(?:users|home)/[^/\s]+/|-----BEGIN (?:RSA |OPENSSH )?PRIVATE KEY-----|data:(?:video|audio|image)/[\w+.-]+;base64,\s*[a-z0-9+/])')

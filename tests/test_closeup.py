@@ -65,13 +65,15 @@ class Geometry(unittest.TestCase):
     def test_single_photo_solve(self):
         result = solve()
         self.assertEqual(result['fit_points'],46)
-        self.assertLess(result['mean_px'],7)
+        self.assertLess(result['mean_px'],4.5)
         self.assertEqual(len(result['held_out']),2)
-        self.assertLess(max(c['error_px'] for c in result['held_out']),18)
+        self.assertLess(max(c['error_px'] for c in result['held_out']),14)
 
     def test_sealed_mesh_and_size(self):
-        for name in LABELS:
-            v,polys,paint = shell(name,.230994,16.)
+        fitted = solve()
+        self.assertEqual(set(LABELS), {part['name'] for part in fitted['parts']})
+        for part in fitted['parts']:
+            v,polys,paint = shell(part['name'],fitted['pitch'],16.,part['offsets'])
             edges = Counter((a,b) for f in polys for a,b in zip(f,f[1:]+f[:1]))
             self.assertTrue(all(a != b and n == edges[b,a] == 1 for (a,b),n in edges.items()))
             self.assertEqual(len(paint),len(polys))
@@ -84,7 +86,37 @@ class Geometry(unittest.TestCase):
             item = dimensions(np.asarray(v)@basis.T,tris,basis)
             self.assertIsNone(item['long_axis_xyz'])
             self.assertAlmostEqual(item['length_mm'],16)
-            self.assertEqual(item['object_axes_mm'],[16.,16.,16.])
+            # The sides curve inward at the rim of each recessed centre pip.
+            np.testing.assert_allclose(item['object_axes_mm'], [16.,16.,16.], rtol=0, atol=.004)
+
+    def test_dice_comparisons(self):
+        for base in (ROOT, DICE):
+            prefix = 'examples/dice/' if base == ROOT else ''
+            for doc in ('README.md', 'README.zh-CN.md'):
+                page = (base/doc).read_text(encoding='utf8')
+                comparison = next(table for table in page.split('<table>')[1:]
+                                  if 'match-preview.webp' in table).split('</table>')[0]
+                self.assertEqual(comparison.count('<td width="50%"'), 2)
+                self.assertEqual(comparison.count('<th width="50%"'), 2)
+                self.assertLess(comparison.index('reference-preview.webp'), comparison.index('match-preview.webp'))
+                for label, full in [('reference','reference.jpg'), ('match','match.png')]:
+                    self.assertIn(f'href="{prefix}{full}?raw=true"', comparison)
+                    self.assertIn(f'src="{prefix}{label}-preview.webp" width="100%"', comparison)
+        page = (DICE/'review.html').read_text(encoding='utf8')
+        views = json.loads(page.split('id="data">')[1].split('</script>')[0])['views']
+        self.assertEqual([view['url'] for view in views], ['reference.jpg', 'match.png'])
+        for view in views:
+            with Image.open(DICE/view['url']) as image:
+                self.assertEqual(image.size, (5413,3609))
+                self.assertEqual(list(image.size), view['size'])
+                self.assertEqual(view['box'], [0,0,*image.size])
+        for name in ('match-preview.webp', 'reference-preview.webp'):
+            with Image.open(DICE/name) as image:
+                self.assertEqual(image.size, (1350,900))
+        for name in ('match.png', 'side.png'):
+            with Image.open(DICE/name) as image:
+                self.assertFalse(image.text)
+                self.assertFalse(image.getexif())
 
 
 class Files(unittest.TestCase):

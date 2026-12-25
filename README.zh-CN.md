@@ -23,11 +23,22 @@
 <details open>
 <summary>单图示例 · 用 Blender 还原六枚透明骰子</summary>
 
-| [实拍原图 · CC0](examples/dice/README.zh-CN.md#来源与许可) | [Blender Cycles 重建](examples/dice/match.png) |
-| --- | --- |
-| ![透明骰子实拍](examples/dice/reference.jpg) | ![三维模型同机位渲染](examples/dice/match.png) |
+<table>
+  <thead>
+    <tr>
+      <th width="50%" align="center"><a href="examples/dice/README.zh-CN.md#来源与许可">实拍原图 · CC0</a></th>
+      <th width="50%" align="center"><a href="examples/dice/match.png?raw=true">Blender Cycles 重建</a></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td width="50%" align="center"><a href="examples/dice/reference.jpg?raw=true"><img src="examples/dice/reference-preview.webp" width="100%" alt="六枚透明骰子的实拍照片"></a></td>
+      <td width="50%" align="center"><a href="examples/dice/match.png?raw=true"><img src="examples/dice/match-preview.webp" width="100%" alt="相同机位的六枚骰子重建图"></a></td>
+    </tr>
+  </tbody>
+</table>
 
-[查看相机拟合与近景细节](examples/dice/README.zh-CN.md)
+[查看相机拟合与近景细节](examples/dice/README.zh-CN.md) · [下载含新版骰子的仓库 ZIP](https://github.com/quietpilotpeter/video-to-ue5-open/archive/refs/heads/main.zip)
 
 </details>
 

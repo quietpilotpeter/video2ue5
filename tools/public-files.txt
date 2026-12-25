@@ -69,7 +69,11 @@ examples/corridor/structure.json
 examples/dice/README.md
 examples/dice/README.zh-CN.md
 examples/dice/build.py
+examples/dice/match-preview.webp
 examples/dice/match.png
+examples/dice/optics.py
+examples/dice/photons.py
+examples/dice/reference-preview.webp
 examples/dice/reference.jpg
 examples/dice/review.html
 examples/dice/run.py

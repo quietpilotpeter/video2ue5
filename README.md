@@ -23,11 +23,22 @@ Each pair shows the original on the left and the matching UE5 render on the righ
 <details open>
 <summary>Photo example · Six translucent dice in Blender</summary>
 
-| [Reference photo · CC0](examples/dice/README.md#source-and-reuse) | [Blender Cycles reconstruction](examples/dice/match.png) |
-| --- | --- |
-| ![Six translucent dice in a photograph](examples/dice/reference.jpg) | ![Six editable meshes rendered from the fitted camera](examples/dice/match.png) |
+<table>
+  <thead>
+    <tr>
+      <th width="50%" align="center"><a href="examples/dice/README.md#source-and-reuse">Reference photo · CC0</a></th>
+      <th width="50%" align="center"><a href="examples/dice/match.png?raw=true">Blender Cycles render</a></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td width="50%" align="center"><a href="examples/dice/reference.jpg?raw=true"><img src="examples/dice/reference-preview.webp" width="100%" alt="Photograph of six translucent dice"></a></td>
+      <td width="50%" align="center"><a href="examples/dice/match.png?raw=true"><img src="examples/dice/match-preview.webp" width="100%" alt="Six editable dice rendered from the matched camera"></a></td>
+    </tr>
+  </tbody>
+</table>
 
-[See the camera fit and close-ups](examples/dice/README.md)
+[See the camera fit and close-ups](examples/dice/README.md) · [Download the repository with the updated dice](https://github.com/quietpilotpeter/video-to-ue5-open/archive/refs/heads/main.zip)
 
 </details>
 
