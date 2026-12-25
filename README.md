@@ -20,7 +20,7 @@ Each pair shows the original on the left and the matching UE5 render on the righ
 
 [![The entrance and exit of the corridor. Each pair shows footage and UE5.](examples/corridor/preview.webp)](examples/corridor/README.md)
 
-<details>
+<details open>
 <summary>Photo example · Six translucent dice in Blender</summary>
 
 | [Reference photo · CC0](examples/dice/README.md#source-and-reuse) | [Blender Cycles reconstruction](examples/dice/match.png) |

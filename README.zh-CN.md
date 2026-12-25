@@ -20,7 +20,7 @@
 
 [![彩墙入口和玻璃门出口，两组均为左实拍、右 UE5](examples/corridor/preview.webp)](examples/corridor/README.zh-CN.md)
 
-<details>
+<details open>
 <summary>单图示例 · 用 Blender 还原六枚透明骰子</summary>
 
 | [实拍原图 · CC0](examples/dice/README.zh-CN.md#来源与许可) | [Blender Cycles 重建](examples/dice/match.png) |
