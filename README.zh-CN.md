@@ -88,6 +88,17 @@ macOS 或 Linux 用 `python3 -m venv .venv` 和 `source .venv/bin/activate`，�
 
 局部修改只复核受影响的区域。交付影片前按[验收方法](references/acceptance.md)检查原帧和成片。可玩性、导航、碰撞和性能需要单独验证。
 
+## Token 用量
+
+直接看示例、自己运行随包脚本或在本地渲染，都不消耗模型 token。下表是用 Codex 制作示例时的两次实测用量（约数）。
+
+| 任务 | 未缓存输入 | 缓存输入 | 输出 |
+| --- | ---: | ---: | ---: |
+| [骰子](examples/dice/README.zh-CN.md) · 在已有场景上做第二轮精修 | 9 万 | 758 万 | 3.1 万 |
+| [礼堂走廊](examples/corridor/README.zh-CN.md) · 从原片重建到 16.27 秒 4K 对比成片，含 3 个评审 Agent | 44.2 万 | 3,016 万 | 7.9 万 |
+
+同一段上下文可能在多个步骤中反复计入缓存输入。实际用量随查看的帧数和修改轮次变化。想节省 token，可以先让 Agent 用几张关键帧核对机位和布局，再决定是否完整重建。
+
 ## 许可
 
 代码、文档和自行渲染的骰子图采用 [MIT](LICENSE)。海滩对比片和预览图见[素材使用说明](examples/beach/README.zh-CN.md#素材使用)。[公寓录像和衍生媒体](examples/apartment/README.zh-CN.md#素材使用)单独保留权利，转发前需确认授权。[骰子参考照片](examples/dice/README.zh-CN.md#来源与许可)采用 CC0 1.0。[走廊原片](examples/corridor/README.zh-CN.md)由 Angoca 以 CC0 1.0 发布。Pittigrilli 拍摄的[慕尼黑地下通道](examples/cellar/README.zh-CN.md#素材和渲染)原片同样采用 CC0 1.0。两条对比片包含实拍片段与 UE5 渲染。原素材的许可不额外授予路人肖像、标识或画面中第三方作品的权利。外部依赖、编辑器、字体和用户素材遵循各自的许可。

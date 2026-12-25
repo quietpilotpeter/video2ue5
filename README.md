@@ -84,6 +84,17 @@ Use English or Simplified Chinese with the same skill. Explicit language request
 
 For a local change, preserve the camera and other assets. For an [existing UE project](references/unreal.md#existing-project), check the destination before writing. Verify gameplay and packaged builds separately.
 
+## Token usage
+
+You can view the examples, run the included scripts and render locally without using model tokens. These are rounded counts from two Codex runs that helped create the examples.
+
+| Task | Uncached input | Cached input | Output |
+| --- | ---: | ---: | ---: |
+| [Dice](examples/dice/README.md) · Second pass on the existing scene | 90K | 7.58M | 31K |
+| [Corridor](examples/corridor/README.md) · From source footage to a 16.27 s 4K comparison, including three review agents | 442K | 30.16M | 79K |
+
+The same context can count toward cached input across many steps. Usage varies with the number of frames inspected and rounds of revision. To save tokens, start with a camera and layout check on a few keyframes.
+
 ## Scope and licence
 
 The [MIT licence](LICENSE) covers the code, documentation and original dice renders. See [beach media use](examples/beach/README.md#media-use) for the showcase footage and previews. The [apartment footage and derived media](examples/apartment/README.md#media-use) are excluded. Confirm permissions before redistribution. The [dice photograph](examples/dice/README.md#source-and-reuse) is CC0 1.0. Angoca released the [corridor source](examples/corridor/README.md) under CC0 1.0. The [Munich basement source](examples/cellar/README.md#source-and-render) by Pittigrilli is also CC0 1.0. These comparisons combine the source clips with UE5 renders. The source dedications do not grant separate rights over bystanders, logos or third-party artwork. Engines, dependencies, fonts and your own media retain their respective terms.
