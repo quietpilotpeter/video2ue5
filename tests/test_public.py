@@ -54,8 +54,27 @@ class ReleaseTests(unittest.TestCase):
                 self.assertIn(f"/releases/download/v{version}/video-to-ue5-open-v{version}.zip)", doc)
                 self.assertIn(f"/releases/download/v{version}/Corridor-4K.mp4)", doc)
 
+    def test_showcase_links_and_media(self):
+        films = {"beach": ["Beach-4K.mp4"],
+                 "cellar": ["Cellar-4K.mp4", "Cellar-Side-by-side-4K.mp4"],
+                 "corridor": ["Corridor-4K.mp4"]}
+        for scene, names in films.items():
+            directory = ROOT/"examples"/scene
+            preview = directory/"preview.webp"
+            self.assertIn(b"ANIM", clean(preview.relative_to(ROOT).as_posix(), preview.read_bytes())[:400])
+            for readme in ("README.md", "README.zh-CN.md"):
+                home = (ROOT/readme).read_text(encoding="utf8")
+                notes = (directory/readme).read_text(encoding="utf8")
+                self.assertIn(f"(examples/{scene}/preview.webp)", home)
+                self.assertIn(f"(examples/{scene}/{readme})", home)
+                for film in names:
+                    url = f"https://github.com/quietpilotpeter/video-to-ue5-open/releases/download/v1.0.0/{film}"
+                    self.assertIn(f"({url})", home)
+                    self.assertIn(f"({url})", notes)
+
     def test_private_material_blocked(self):
         for name in ('examples/apartment/source.mp4','examples/corridor/Corridor-4K.mp4',
+                     'examples/beach/preview.webp','examples/beach/Beach-4K.mp4','examples/cellar/Reference.mp4',
                      'examples/corridor/comparison.jpg','examples/corridor/extra.mp4','walk.webm','samples/scan.blend',
                      'examples/apartment/review.html','examples/dice/match.png','../outside.txt'):
             with self.subTest(name=name), self.assertRaises(ValueError):

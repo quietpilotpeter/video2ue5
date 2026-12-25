@@ -1,18 +1,35 @@
 # Video to UE5
 
-**English** · [简体中文](README.zh-CN.md) · [v1.0.0](CHANGELOG.md) · [Use as a skill](#use-as-a-skill)
+**English** · [简体中文](README.zh-CN.md) · [v1.0.0](CHANGELOG.md) · **[Download the skill](https://github.com/quietpilotpeter/video-to-ue5-open/releases/download/v1.0.0/video-to-ue5-open-v1.0.0.zip)** · [Use as a skill](#use-as-a-skill)
 
-Rebuild editable Blender and UE5 objects or scenes from a photo, several views or a video. An artist or agent authors the model and lighting. The tools solve cameras and check geometry against views left out of fitting.
+Rebuild editable Blender and UE5 scenes from photos or video. The tools solve camera movement and check geometry against held-out views. An artist or agent builds the models and lights the scene.
 
-**[Download the skill and examples](https://github.com/quietpilotpeter/video-to-ue5-open/releases/download/v1.0.0/video-to-ue5-open-v1.0.0.zip)** · [4K comparison MP4](https://github.com/quietpilotpeter/video-to-ue5-open/releases/download/v1.0.0/Corridor-4K.mp4) · [Dice close-up](examples/dice/README.md)
+## Footage vs. UE5
 
-[![Entrance and exit, footage and UE5. Open the full 4K film](examples/corridor/comparison.jpg)](examples/corridor/Corridor-4K.mp4)
+Each pair shows the original on the left and the matching UE5 render on the right. Download a full film to see both views through a moving divider.
 
-Each pair shows footage on the left and UE5 on the right. The full walk takes 16 seconds. [Watch the bundled MP4](examples/corridor/Corridor-4K.mp4) · [How it was made](examples/corridor/README.md)
+**Beach walk** · 52.7 s · [4K MP4](https://github.com/quietpilotpeter/video-to-ue5-open/releases/download/v1.0.0/Beach-4K.mp4) · [How the shoreline and lighting were built](examples/beach/README.md)
+
+[![A lifeguard tower and breaking waves, with footage and UE5 side by side](examples/beach/preview.webp)](examples/beach/README.md)
+
+**Munich basement passage** · 17 s · [4K MP4](https://github.com/quietpilotpeter/video-to-ue5-open/releases/download/v1.0.0/Cellar-4K.mp4) · [Side by side](https://github.com/quietpilotpeter/video-to-ue5-open/releases/download/v1.0.0/Cellar-Side-by-side-4K.mp4) · [How the stair corner was corrected](examples/cellar/README.md)
+
+[![Overhead pipes and a turn past the stairs. The two pairs compare footage with UE5.](examples/cellar/preview.webp)](examples/cellar/README.md)
+
+**Auditorium corridor** · 16.27 s · [4K MP4](https://github.com/quietpilotpeter/video-to-ue5-open/releases/download/v1.0.0/Corridor-4K.mp4) · [How the camera and TV were matched](examples/corridor/README.md)
+
+[![The entrance and exit of the corridor. Each pair shows footage and UE5.](examples/corridor/preview.webp)](examples/corridor/README.md)
+
+<details>
+<summary>Photo example · Six translucent dice in Blender</summary>
 
 | [Reference photo · CC0](examples/dice/README.md#source-and-reuse) | [Blender Cycles reconstruction](examples/dice/match.png) |
 | --- | --- |
-| ![Six translucent dice in a photograph](examples/dice/reference.jpg) | ![Six edited meshes rendered from the fitted camera](examples/dice/match.png) |
+| ![Six translucent dice in a photograph](examples/dice/reference.jpg) | ![Six editable meshes rendered from the fitted camera](examples/dice/match.png) |
+
+[See the camera fit and close-ups](examples/dice/README.md)
+
+</details>
 
 ## Pick a task
 
@@ -29,7 +46,7 @@ Use existing, sampled or generated materials. Prefer original graphics for ident
 
 ## Quick start
 
-After extraction, open the [4K comparison](examples/corridor/Corridor-4K.mp4) or the [dice close-up](examples/dice/review.html) directly. Watching requires no installation. If you have Python, `python demo.py --lang en` prints the two local paths without installing any packages.
+The ZIP includes the [4K auditorium corridor film](examples/corridor/Corridor-4K.mp4) and the [dice close-up](examples/dice/review.html). The beach and basement films are separate downloads above. Viewing the examples requires no installation. If you have Python, `python demo.py --lang en` prints the two local paths without installing any packages.
 
 To repeat the photo fit and verify the movie, use 64-bit Python 3.13 at the repository root.
 
@@ -42,7 +59,7 @@ python -m venv .venv
 ```
 
 - [Close-up · translucent dice](examples/dice/README.md) fits a camera and six placements from 46 marks. Open `runs/photo/review.html` to compare the photo with the bundled render.
-- [Film · real corridor](examples/corridor/Corridor-4K.mp4) shows a complete walk. The last command decodes all 488 frames and checks dimensions and timing. See the [production notes](examples/corridor/README.md) for camera fitting, modelling and rendering.
+- [Film · auditorium corridor](examples/corridor/Corridor-4K.mp4) shows a complete walk. The last command decodes all 488 frames and checks dimensions and timing. See the [production notes](examples/corridor/README.md) for camera fitting, modelling and rendering.
 
 On macOS or Linux use `python3 -m venv .venv` and `source .venv/bin/activate`, then use `python` for the remaining commands. In PowerShell you can activate the environment with `.\.venv\Scripts\Activate.ps1`. Choose a fresh output folder for each run.
 
@@ -58,4 +75,4 @@ For a local change, preserve the camera and other assets. For an [existing UE pr
 
 ## Scope and licence
 
-The [MIT licence](LICENSE) covers the code, documentation and original dice renders. The [apartment footage and derived media](examples/apartment/README.md#media-use) are excluded. Confirm permissions before redistribution. The [dice photograph](examples/dice/README.md#source-and-reuse) is CC0 1.0. Angoca released the [corridor source](examples/corridor/README.md) under CC0 1.0. The comparison combines that footage with UE5 renders. The source dedications do not grant separate rights over bystanders, logos or third-party artwork. Engines, dependencies, fonts and your own media retain their respective terms.
+The [MIT licence](LICENSE) covers the code, documentation and original dice renders. See [beach media use](examples/beach/README.md#media-use) for the showcase footage and previews. The [apartment footage and derived media](examples/apartment/README.md#media-use) are excluded. Confirm permissions before redistribution. The [dice photograph](examples/dice/README.md#source-and-reuse) is CC0 1.0. Angoca released the [corridor source](examples/corridor/README.md) under CC0 1.0. The [Munich basement source](examples/cellar/README.md#source-and-render) by Pittigrilli is also CC0 1.0. These comparisons combine the source clips with UE5 renders. The source dedications do not grant separate rights over bystanders, logos or third-party artwork. Engines, dependencies, fonts and your own media retain their respective terms.

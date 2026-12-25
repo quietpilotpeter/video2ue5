@@ -1,18 +1,35 @@
 # Video to UE5
 
-[English](README.md) · **简体中文** · [v1.0.0](CHANGELOG.md) · [交给 Agent](#交给-agent)
+[English](README.md) · **简体中文** · [v1.0.0](CHANGELOG.md) · **[下载技能](https://github.com/quietpilotpeter/video-to-ue5-open/releases/download/v1.0.0/video-to-ue5-open-v1.0.0.zip)** · [交给 Agent](#交给-agent)
 
-用单张照片、多视角照片或视频还原可编辑的 Blender 和 UE5 物件或场景。工具负责解算相机、检查几何和生成对比，模型细节与布光由制作者或 Agent 完成。
+用照片或视频还原可编辑的 Blender 和 UE5 场景。工具负责解算相机运动，并用预留视角检查几何。模型和布光由制作者或 Agent 完成。
 
-**[下载技能和示例](https://github.com/quietpilotpeter/video-to-ue5-open/releases/download/v1.0.0/video-to-ue5-open-v1.0.0.zip)** · [4K 对比视频 MP4](https://github.com/quietpilotpeter/video-to-ue5-open/releases/download/v1.0.0/Corridor-4K.mp4) · [透明骰子近景](examples/dice/README.zh-CN.md)
+## 实拍与 UE5 对比
 
-[![走廊入口与出口的实拍和 UE5 对照，点击播放完整 4K 视频](examples/corridor/comparison.jpg)](examples/corridor/Corridor-4K.mp4)
+每组左侧为实拍，右侧为同机位 UE5 渲染。下载完整视频，可以跟着移动的分界线对照两边的细节。
 
-每组左侧为实拍，右侧为 UE5。全片约 16 秒。[播放随包 MP4](examples/corridor/Corridor-4K.mp4) · [制作过程和素材来源](examples/corridor/README.zh-CN.md)
+**海滩漫步** · 52.7 秒 · [下载 4K 对比片](https://github.com/quietpilotpeter/video-to-ue5-open/releases/download/v1.0.0/Beach-4K.mp4) · [海浪、沙地和逆光是怎么做的](examples/beach/README.zh-CN.md)
+
+[![海滩救生塔与近岸浪花，左为实拍，右为 UE5](examples/beach/preview.webp)](examples/beach/README.zh-CN.md)
+
+**慕尼黑地下通道** · 17 秒 · [下载 4K 对比片](https://github.com/quietpilotpeter/video-to-ue5-open/releases/download/v1.0.0/Cellar-4K.mp4) · [横屏并排版](https://github.com/quietpilotpeter/video-to-ue5-open/releases/download/v1.0.0/Cellar-Side-by-side-4K.mp4) · [楼梯转角是怎么校正的](examples/cellar/README.zh-CN.md)
+
+[![地下通道顶棚管线和楼梯转角，两组均为左实拍、右 UE5](examples/cellar/preview.webp)](examples/cellar/README.zh-CN.md)
+
+**礼堂走廊** · 16.27 秒 · [下载 4K 对比片](https://github.com/quietpilotpeter/video-to-ue5-open/releases/download/v1.0.0/Corridor-4K.mp4) · [相机解算与电视画面同步](examples/corridor/README.zh-CN.md)
+
+[![彩墙入口和玻璃门出口，两组均为左实拍、右 UE5](examples/corridor/preview.webp)](examples/corridor/README.zh-CN.md)
+
+<details>
+<summary>单图示例 · 用 Blender 还原六枚透明骰子</summary>
 
 | [实拍原图 · CC0](examples/dice/README.zh-CN.md#来源与许可) | [Blender Cycles 重建](examples/dice/match.png) |
 | --- | --- |
 | ![透明骰子实拍](examples/dice/reference.jpg) | ![三维模型同机位渲染](examples/dice/match.png) |
+
+[查看相机拟合与近景细节](examples/dice/README.zh-CN.md)
+
+</details>
 
 ## 选一条最短路径
 
@@ -29,7 +46,7 @@
 
 ## 第一次使用
 
-解压后直接播放 [4K 对比片](examples/corridor/Corridor-4K.mp4) 或打开[骰子近景](examples/dice/review.html)。观看无需安装依赖。如果已有 Python，执行 `python demo.py --lang zh-CN` 即可看到两个文件的本机路径。
+压缩包内含[礼堂走廊 4K 对比片](examples/corridor/Corridor-4K.mp4)和[骰子近景](examples/dice/review.html)。海滩和地下通道影片通过上方链接单独下载。观看示例无需安装依赖。如果已有 Python，执行 `python demo.py --lang zh-CN` 即可看到两个文件的本机路径。
 
 要复算近景和核验视频，在仓库根目录使用 64 位 Python 3.13。
 
@@ -42,7 +59,7 @@ python -m venv .venv
 ```
 
 - [近景 · 透明骰子](examples/dice/README.zh-CN.md)　用 46 个标注点拟合相机和六枚骰子的摆位。打开 `runs/photo/review.html` 对照原图和随包提供的渲染图。
-- [视频 · 实拍走廊](examples/corridor/Corridor-4K.mp4)　最后一条命令解码检查全部 488 帧、画幅和时间戳。镜头解算、建模与正式渲染见[制作说明](examples/corridor/README.zh-CN.md)。
+- [视频 · 礼堂走廊](examples/corridor/Corridor-4K.mp4)　最后一条命令解码检查全部 488 帧、画幅和时间戳。镜头解算、建模与正式渲染见[制作说明](examples/corridor/README.zh-CN.md)。
 
 macOS 或 Linux 用 `python3 -m venv .venv` 和 `source .venv/bin/activate`，后续命令把解释器改成 `python`。Windows 可用 `.\.venv\Scripts\Activate.ps1` 激活环境。再次运行时换个新输出目录。
 
@@ -62,4 +79,4 @@ macOS 或 Linux 用 `python3 -m venv .venv` 和 `source .venv/bin/activate`，�
 
 ## 许可
 
-代码、文档和自行渲染的骰子图采用 [MIT](LICENSE)。[公寓录像和衍生媒体](examples/apartment/README.zh-CN.md#素材使用)单独保留权利，转发前需确认授权。[骰子参考照片](examples/dice/README.zh-CN.md#来源与许可)采用 CC0 1.0。[走廊原片](examples/corridor/README.zh-CN.md)由 Angoca 以 CC0 1.0 发布。成片含原片片段与 UE5 渲染。原素材的许可不额外授予路人肖像、标识或画面中第三方作品的权利。外部依赖、编辑器、字体和用户素材遵循各自的许可。
+代码、文档和自行渲染的骰子图采用 [MIT](LICENSE)。海滩对比片和预览图见[素材使用说明](examples/beach/README.zh-CN.md#素材使用)。[公寓录像和衍生媒体](examples/apartment/README.zh-CN.md#素材使用)单独保留权利，转发前需确认授权。[骰子参考照片](examples/dice/README.zh-CN.md#来源与许可)采用 CC0 1.0。[走廊原片](examples/corridor/README.zh-CN.md)由 Angoca 以 CC0 1.0 发布。Pittigrilli 拍摄的[慕尼黑地下通道](examples/cellar/README.zh-CN.md#素材和渲染)原片同样采用 CC0 1.0。两条对比片包含实拍片段与 UE5 渲染。原素材的许可不额外授予路人肖像、标识或画面中第三方作品的权利。外部依赖、编辑器、字体和用户素材遵循各自的许可。

@@ -34,3 +34,5 @@ python examples/corridor/run.py --out runs/exit --lang en
 This separate [structure check](../../docs/structure.md) uses [eight archived poses](source.json). The [fit](structure.json) uses odd local frames and the [check](evidence.json) uses even ones. It tests 16 reserved corners at 864 × 1536 with a 6 px tolerance. The holdout applies only to the corner fit. The film used a fresh camera solve independent of these archived poses. The [local sampling recipe](prints.json) also works separately with the source.
 
 </details>
+
+[Beach walk](../beach/README.md) · [Munich basement passage](../cellar/README.md)

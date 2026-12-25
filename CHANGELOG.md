@@ -2,6 +2,9 @@
 
 ## Unreleased · 未发布
 
+- Preview the beach, Munich basement and auditorium walks in both READMEs. The beach and basement films are separate downloads. The v1.0.0 ZIP is unchanged.
+- 中英文首页新增海滩、慕尼黑地下通道和礼堂走廊的动态对比预览。海滩与地下通道影片单独下载，v1.0.0 安装包保持不变。
+
 ## v1.0.0 · First public release · 首个公开版本
 
 - Reconstruct editable Blender and UE5 scenes from reference footage or photographs. The guides cover camera solving, structural checks, materials, lighting and synchronized output in English and Simplified Chinese.

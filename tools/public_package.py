@@ -10,8 +10,13 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 ROOT = Path(__file__).resolve().parents[1]
 FILES = 'tools/public-files.txt'
 MEDIA = {
+    'examples/beach/comparison.jpg': 'dbaf11992d448ef51a8f967ee0be9e4a079209fa0b0382ee407521102bb2cf5d',
+    'examples/beach/preview.webp': '0e5799bf01519ecf1cf892f84ab85126088eee087d6fd26428cd2df0da980c71',
+    'examples/cellar/frame-325.jpg': 'c12b65128e7e2d5dcaa538c822154ef51c665362c3e78fe058b15e64b74d952b',
+    'examples/cellar/preview.webp': 'a66c7f5c6277f6afef2094a5290643caccffe8a9b4ca805eaafc5ab4e2334521',
     'examples/corridor/Corridor-4K.mp4': 'f1dce402a1b3f09509dc8952fb4acb20906cb1e194e6c051c91fbafc94b0b801',
     'examples/corridor/comparison.jpg': 'e55385fe1e9124fa8c512026aef19ca9c5b24fc332892fd2701610b71336729b',
+    'examples/corridor/preview.webp': '31ac44f156a2de4cef2598c2484d5d8d04cbd1e81222630b51a2b05ee7453cb9',
     'examples/dice/reference.jpg': '5d47cfe2e9f72eb69d7daa904fdaa7ef6a255feba0b178af0a2b311105559052',
     'examples/dice/match.png': 'e46370a8d127eeb05b3db293eb5326b60aa3a761a33457dcc95687df923a868c',
     'examples/dice/side.png': 'b67dd336cf095323fb557060598fdae2947ed797563cb175f0394937100bf535',

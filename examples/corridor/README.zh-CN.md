@@ -34,3 +34,5 @@ python examples/corridor/run.py --out runs/exit --lang zh-CN
 这个[结构检查](../../docs/structure.zh-CN.md)单独使用[存档的 8 个机位](source.json)。[门洞拟合](structure.json)使用局部奇数帧，[验收](evidence.json)使用偶数帧。864 × 1536 标注图上共检查 16 个留出角点，容差为 6 像素。留出只针对角点拟合。成片制作重新解算了相机，未使用这组存档机位。另有[局部取样配置](prints.json)可配合原片单独使用。
 
 </details>
+
+[海滩漫步](../beach/README.zh-CN.md) · [慕尼黑地下通道](../cellar/README.zh-CN.md)
