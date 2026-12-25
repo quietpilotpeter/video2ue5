@@ -1,8 +1,8 @@
 # 海滩漫步
 
-[下载 4K 对比片](https://github.com/quietpilotpeter/video-to-ue5-open/releases/download/v1.0.1/Beach-4K.mp4) · [English](README.md) · [查看全部影片](../../README.zh-CN.md#实拍与-ue5-对比)
+[下载 4K 对比片](https://github.com/quietpilotpeter/video-to-ue5/releases/download/v1.0.1/Beach-4K.mp4) · [English](README.md) · [查看全部影片](../../README.zh-CN.md#实拍与-ue5-对比)
 
-[![救生塔和近岸浪花，每组左为实拍，右为 UE5](comparison.jpg)](https://github.com/quietpilotpeter/video-to-ue5-open/releases/download/v1.0.1/Beach-4K.mp4)
+[![救生塔和近岸浪花，每组左为实拍，右为 UE5](comparison.jpg)](https://github.com/quietpilotpeter/video-to-ue5/releases/download/v1.0.1/Beach-4K.mp4)
 
 **52.7 秒 · 3840 × 2160 · 30 fps · 1,581 帧 · 静音**
 

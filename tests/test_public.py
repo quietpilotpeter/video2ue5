@@ -69,7 +69,7 @@ class ReleaseTests(unittest.TestCase):
                 self.assertIn(f"(examples/{scene}/preview.webp)", home)
                 self.assertIn(f"(examples/{scene}/{readme})", home)
                 for film in names:
-                    url = f"https://github.com/quietpilotpeter/video-to-ue5-open/releases/download/v{version}/{film}"
+                    url = f"https://github.com/quietpilotpeter/video-to-ue5/releases/download/v{version}/{film}"
                     self.assertIn(f"({url})", home)
                     self.assertIn(f"({url})", notes)
 

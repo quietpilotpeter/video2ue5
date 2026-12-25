@@ -17,7 +17,7 @@
   </tbody>
 </table>
 
-点击任一图片查看 5413 × 3609 原图。[下载技能包](https://github.com/quietpilotpeter/video-to-ue5-open/releases/download/v1.0.1/video-to-ue5-open-v1.0.1.zip)并解压，打开 `examples/dice/review.html` 即可同步放大两张图。选择「凹点」看漆面，选择「投影」看彩色光斑。[低机位图](side.png)用于检查骰子之间的接触，只有主机位有实拍参考。
+点击任一图片查看 5413 × 3609 原图。[下载技能包](https://github.com/quietpilotpeter/video-to-ue5/releases/download/v1.0.1/video-to-ue5-open-v1.0.1.zip)并解压，打开 `examples/dice/review.html` 即可同步放大两张图。选择「凹点」看漆面，选择「投影」看彩色光斑。[低机位图](side.png)用于检查骰子之间的接触，只有主机位有实拍参考。
 
 ## 复现
 

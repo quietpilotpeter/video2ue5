@@ -1,6 +1,6 @@
 # Video to UE5
 
-[English](README.md) · **简体中文** · [v1.0.1](CHANGELOG.md) · **[下载技能](https://github.com/quietpilotpeter/video-to-ue5-open/releases/download/v1.0.1/video-to-ue5-open-v1.0.1.zip)** · [交给 Agent](#交给-agent)
+[English](README.md) · **简体中文** · [v1.0.1](CHANGELOG.md) · **[下载技能](https://github.com/quietpilotpeter/video-to-ue5/releases/download/v1.0.1/video-to-ue5-open-v1.0.1.zip)** · [交给 Agent](#交给-agent)
 
 用照片或视频还原可编辑的 Blender 和 UE5 场景。工具负责解算相机运动，并用预留视角检查几何。模型和布光由制作者或 Agent 完成。
 
@@ -8,15 +8,15 @@
 
 每组左侧为实拍，右侧为同机位 UE5 渲染。下载完整视频，可以跟着移动的分界线对照两边的细节。
 
-**海滩漫步** · 52.7 秒 · [下载 4K 对比片](https://github.com/quietpilotpeter/video-to-ue5-open/releases/download/v1.0.1/Beach-4K.mp4) · [海浪、沙地和逆光是怎么做的](examples/beach/README.zh-CN.md)
+**海滩漫步** · 52.7 秒 · [下载 4K 对比片](https://github.com/quietpilotpeter/video-to-ue5/releases/download/v1.0.1/Beach-4K.mp4) · [海浪、沙地和逆光是怎么做的](examples/beach/README.zh-CN.md)
 
 [![海滩救生塔与近岸浪花，左为实拍，右为 UE5](examples/beach/preview.webp)](examples/beach/README.zh-CN.md)
 
-**慕尼黑地下通道** · 17 秒 · [下载 4K 对比片](https://github.com/quietpilotpeter/video-to-ue5-open/releases/download/v1.0.1/Cellar-4K.mp4) · [横屏并排版](https://github.com/quietpilotpeter/video-to-ue5-open/releases/download/v1.0.1/Cellar-Side-by-side-4K.mp4) · [楼梯转角是怎么校正的](examples/cellar/README.zh-CN.md)
+**慕尼黑地下通道** · 17 秒 · [下载 4K 对比片](https://github.com/quietpilotpeter/video-to-ue5/releases/download/v1.0.1/Cellar-4K.mp4) · [横屏并排版](https://github.com/quietpilotpeter/video-to-ue5/releases/download/v1.0.1/Cellar-Side-by-side-4K.mp4) · [楼梯转角是怎么校正的](examples/cellar/README.zh-CN.md)
 
 [![地下通道顶棚管线和楼梯转角，两组均为左实拍、右 UE5](examples/cellar/preview.webp)](examples/cellar/README.zh-CN.md)
 
-**礼堂走廊** · 16.27 秒 · [下载 4K 对比片](https://github.com/quietpilotpeter/video-to-ue5-open/releases/download/v1.0.1/Corridor-4K.mp4) · [相机解算与电视画面同步](examples/corridor/README.zh-CN.md)
+**礼堂走廊** · 16.27 秒 · [下载 4K 对比片](https://github.com/quietpilotpeter/video-to-ue5/releases/download/v1.0.1/Corridor-4K.mp4) · [相机解算与电视画面同步](examples/corridor/README.zh-CN.md)
 
 [![彩墙入口和玻璃门出口，两组均为左实拍、右 UE5](examples/corridor/preview.webp)](examples/corridor/README.zh-CN.md)
 
@@ -82,7 +82,7 @@ macOS 或 Linux 用 `python3 -m venv .venv` 和 `source .venv/bin/activate`，�
 
 中英文共用 `video-to-ue5-open`。明确指定语言时优先按指定语言交付，其他时候跟随提问语言。网页默认跟随浏览器，生成时也可选 `--lang zh-CN` 或 `--lang en`。[查看语言规则](docs/languages.zh-CN.md)。
 
-保留目录名 `video-to-ue5-open`，让 Agent 读取仓库里的 [SKILL.md](SKILL.md)。也可将干净的完整仓库复制到独立的同名空技能目录。不要将环境和测试输出一起安装。
+技能目录名为 `video-to-ue5-open`。用 Git 克隆时，运行 `git clone https://github.com/quietpilotpeter/video-to-ue5.git video-to-ue5-open`。让 Agent 读取仓库里的 [SKILL.md](SKILL.md)。也可将干净的完整仓库复制到独立的同名空技能目录。不要将环境和测试输出一起安装。
 
 > 用 $video-to-ue5-open 检查这段视频，找出变焦和适合解算的范围。先给我相机覆盖和缺帧情况，选三个机位留出验收。在独立目录搭白模，核对各转角的净宽与前后遮挡，保留首轮结果。
 
